@@ -1,7 +1,7 @@
 # cfd_solvers_cpp
-C++ CFD. the initial interest is in hyperbolic conservation laws in 1D, 2D, and 3D, simple structured meshes to begin.
+C++ CFD. so far I've been focused on Hyperbolic conservation laws in 2D and 3D on unstructured meshes
 
-I rolled my own arrays for this.  Probably want to update with Eigen, but allow for hybridized approaches as we will go to the GPU.
+I rolled my own arrays for this.  Probably want to update with Eigen.  Potentially ported for end-to-end GPU acceleration, adaptive mesh resolution, and extension to the adjoint formulation for inverse design.
 
 # 2-D unstructured mesh
 
