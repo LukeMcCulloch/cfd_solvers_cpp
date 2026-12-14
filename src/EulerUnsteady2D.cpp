@@ -165,7 +165,8 @@
 //=================================
 #include <iostream>     // std::cout, std::fixed
 #include <fstream>      // write to file
-#include <iomanip>    // std::setprecision - only works for output :(
+#include <filesystem>   // std::filesystem::create_directories
+#include <iomanip>      // std::setprecision - only works for output :(
 #include <math.h>       // sqrt 
 //#include <cmath.h>
 //=================================
@@ -260,11 +261,13 @@ void program_2D_euler_rk2(){
 
    // euler solver 2D:
    EulerSolver2D::Solver E2Dsolver;
+   std::filesystem::create_directories("output");   // run outputs
+   std::filesystem::create_directories("log");      // MainData2D ctor writes log/out.dat
 
    //Set file names, Inout data files
    std::string  datafile_grid_in  = "project.grid";  //Grid file
    std::string  datafile_bcmap_in = "project.bcmap"; //Boundary condition file
-   std::string  datafile_tec      = "project_tecplot.dat";  //Tecplot file for viewing the result.
+   std::string  datafile_tec      = "output/project_tecplot.dat";  //Tecplot file for viewing the result.
 
 
 

@@ -486,13 +486,13 @@ namespace EulerSolver2D{
                           const std::string& filename);
 
     //Output - grid files (TLM)
-    std::string  datafile_tria_tec = "TLM_tria_grid_tecplot.dat";
-    std::string  datafile_quad_tec = "TLM_quad_grid_tecplot.dat";
-    std::string  datafile_tria = "TLM_tria.grid";
-    std::string  datafile_quad = "TLM_quad.grid";
-    std::string  datafile_bcmap = "project.dat";
+    std::string  datafile_tria_tec = "output/TLM_tria_grid_tecplot.dat";
+    //std::string  datafile_quad_tec = "TLM_quad_grid_tecplot.dat";
+    std::string  datafile_tria = "output/TLM_tria.grid";
+    // std::string  datafile_quad = "TLM_quad.grid";
+    // std::string  datafile_bcmap = "project.dat";
 
-    std::string  diagnosticfile = "out.dat";
+    //std::string  diagnosticfile = "out.dat";
 
     //  Parameters
 

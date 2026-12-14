@@ -138,7 +138,7 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
       residual_norm(E2Ddata, res_norm);
       
       if (i_time_step==0) {
-         timestep_tec = "shock_time_s_"+ std::to_string(i_time_step-1) + ".dat";
+         timestep_tec = "output/shock_time_s_"+ std::to_string(i_time_step-1) + ".dat";
          E2Ddata.write_tecplot_file(timestep_tec);
          std::cout << "Density    X-momentum  Y-momentum   Energy" << std::endl;
          std::cout << "t= " << time << " steps= " << i_time_step << " L1(res)= " << res_norm(0,0) << " " << res_norm(1,0) << " " << res_norm(2,0) << " " << res_norm(3,0) << std::endl;
@@ -211,7 +211,7 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
 
       if ( i_time_step == 0 || i_time_step % 5 == 0.0) {
          //write(picCount,*) i_time_step
-         timestep_tec = "shock_time_s_"+ std::to_string(i_time_step) + ".dat";
+         timestep_tec = "output/shock_time_s_"+ std::to_string(i_time_step) + ".dat";
          E2Ddata.write_tecplot_file(timestep_tec);
       }
 

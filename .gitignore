@@ -30,3 +30,9 @@
 *.exe
 *.out
 *.app
+
+# build + run outputs
+run/Euler2D
+shock_time_s_*.dat
+output/
+log/
