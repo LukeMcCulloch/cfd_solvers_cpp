@@ -1344,6 +1344,22 @@ void EulerSolver2D::Solver::update_solution( EulerSolver2D::MainData2D& E2Ddata,
       (*E2Ddata.node[i].w) = u2w( (*E2Ddata.node[i].u) , E2Ddata );// Update primitive variables
           
    }
+   
+   // Run once per call (i.e., once per R-K stage), after all nodes are updated:
+   // Strong supersonic inflow: pin inlet nodes to the freestream state.
+   // The boundary flux alone imposes the inflow only weakly, so the inlet
+   // nodes could drift; near the corner the expansion drove them to p < 0.
+   for (size_t b=0; b<E2Ddata.nbound; ++b) {
+      if (E2Ddata.bound[b].bc_type != "freestream") continue;
+      for (int j=0; j<E2Ddata.bound[b].nbnodes; ++j) {
+         int k = (*E2Ddata.bound[b].bnode)(j);
+         (*E2Ddata.node[k].w)(0) = E2Ddata.rho_inf;
+         (*E2Ddata.node[k].w)(1) = E2Ddata.u_inf;
+         (*E2Ddata.node[k].w)(2) = E2Ddata.v_inf;
+         (*E2Ddata.node[k].w)(3) = E2Ddata.p_inf;
+         (*E2Ddata.node[k].u) = w2u( (*E2Ddata.node[k].w), E2Ddata );
+      }
+   }
 
    
    // Check the density/pressure positivity.

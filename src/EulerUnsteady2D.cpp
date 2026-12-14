@@ -284,7 +284,6 @@ void program_2D_euler_rk2(){
                 E2Ddata.gamma = 1.4;         // Ratio of specific heats
                   E2Ddata.CFL = 0.95;        // CFL number
               E2Ddata.t_final = 0.7;         // Final time to stop the calculation.
-              E2Ddata.t_final = 0.6;         // temporary work around for boudnary condition bug
         E2Ddata.time_step_max = 5000;        // Max time steps (just a big enough number)
         E2Ddata.inviscid_flux = "roe";       // "rhll" = Rotated-RHLL      , "roe"  = Roe flux
          E2Ddata.limiter_type = "vanalbada"; // = Van Albada limiter, "none" = No limiter
