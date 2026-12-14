@@ -17,11 +17,11 @@ template <class T>
 Array2D<T> 
 operator+(const Array2D<T>& a, T const& b) {
 
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols());
 
-    int size = a.storage_size;
+    int size = a.size();
     for(size_t i=0; i < size; i++) {
-    	result.array[i] = a.array[i] + b;
+    	result.data()[i] = a.data()[i] + b;
     }
     return result;
 }
@@ -30,14 +30,14 @@ operator+(const Array2D<T>& a, T const& b) {
 template <class T>
 Array2D<T> 
 operator+(const Array2D<T>& a, const Array2D<T>& b) {
-	assert(a.nrows == b.nrows);
-	assert(a.ncols == b.ncols);
+	assert(a.rows() == b.rows());
+	assert(a.cols() == b.cols());
 
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols());
 
-    int size = a.storage_size;
+    int size = a.size();
     for(size_t i=0; i < size; i++) {
-    	result.array[i] = a.array[i] + b.array[i];
+    	result.data()[i] = a.data()[i] + b.data()[i];
     }
     return result;
 }
@@ -49,11 +49,11 @@ template <class T>
 Array2D<T> 
 operator-(const Array2D<T>& a, T const& b) {
 
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols());
 
-    int size = a.storage_size;
+    int size = a.size();
     for(size_t i=0; i < size; i++) {
-    	result.array[i] = a.array[i] - b;
+    	result.data()[i] = a.data()[i] - b;
     }
     return result;
 }
@@ -62,14 +62,14 @@ operator-(const Array2D<T>& a, T const& b) {
 template <class T>
 Array2D<T> 
 operator-(const Array2D<T>& a, const Array2D<T>& b) {
-	assert(a.nrows == b.nrows);
-	assert(a.ncols == b.ncols);
+	assert(a.rows() == b.rows());
+	assert(a.cols() == b.cols() );
 
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols() );
 
-    int size = a.storage_size;
+    int size = a.size();
     for(size_t i=0; i < size; i++) {
-    	result.array[i] = a.array[i] - b.array[i];
+    	result.data()[i] = a.data()[i] - b.data()[i];
     }
     return result;
 }
@@ -80,9 +80,9 @@ template<typename T>
 Array2D<T> 
 operator*(T const& s, Array2D<T> const& a)
 {
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols());
     for (size_t k = 0; k<a.size(); ++k) {
-        result.array[k] = s*a.array[k];
+        result.data()[k] = s*a.data()[k];
     }
     return result;
 }
@@ -90,9 +90,9 @@ template<typename T>
 Array2D<T> 
 operator*(Array2D<T> const& a, T const& s)
 {
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols());
     for (size_t k = 0; k<a.size(); ++k) {
-        result.array[k] = s*a.array[k];
+        result.data()[k] = s*a.data()[k];
     }
     return result;
 }
@@ -102,14 +102,14 @@ operator*(Array2D<T> const& a, T const& s)
 template <class T>
 Array2D<T> 
 operator*(const Array2D<T>& a, const Array2D<T>& b) {
-	assert(a.nrows == b.nrows);
-	assert(a.ncols == b.ncols);
+	assert(a.rows() == b.rows());
+	assert(a.cols() == b.cols());
 
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols());
 
-    int size = a.storage_size;
+    int size = a.size();
     for(size_t i=0; i < size; i++) {
-    	result.array[i] = a.array[i] * b.array[i];
+    	result.data()[i] = a.data()[i] * b.data()[i];
     }
     return result;
 }
@@ -120,9 +120,9 @@ template<typename T>
 Array2D<T> 
 operator/(Array2D<T> const& a , T const& s )
 {
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols());
     for (size_t k = 0; k<a.size(); ++k) {
-        result.array[k] = a.array[k]/s;
+        result.data()[k] = a.data()[k]/s;
     }
     return result;
 }
@@ -136,26 +136,26 @@ template <class T>
 Array2D<T> 
 matmul(const Array2D<T>& a, const Array2D<T>& b) {
 
-	assert(a.ncols == b.nrows);
+	assert(a.cols() == b.rows());
 
-    Array2D<T> c(a.nrows,b.ncols);
+    Array2D<T> c(a.rows(),b.cols());
     c = 0.;
 
-    for( size_t i=0; i<a.nrows; ++i ) {
-        for( size_t k=0; k<b.ncols; ++k ) {
+    for( size_t i=0; i<a.rows(); ++i ) {
+        for( size_t k=0; k<b.cols(); ++k ) {
             c(i,k) = a(i,0) * b(0,k);
         }
-        for( size_t j=1; j<a.ncols; ++j ) {
-            for( size_t  k=0; k<b.ncols; ++k ) {
+        for( size_t j=1; j<a.cols(); ++j ) {
+            for( size_t  k=0; k<b.cols(); ++k ) {
                 c(i,k) += a(i,j) * b(j,k);
             }
         }
     }
 
 
-    // for (size_t i = 0; i < a.nrows; i++) {
-    //     for (size_t k = 0; k < a.ncols; k++) {
-    //         for (size_t j = 0; j < b.ncols; j++) {
+    // for (size_t i = 0; i < a.rows(); i++) {
+    //     for (size_t k = 0; k < a.cols(); k++) {
+    //         for (size_t j = 0; j < b.cols(); j++) {
     //             c(i, j) += a(i, k) * b(k, j);
     //         }
     //     }
@@ -173,26 +173,26 @@ template <class T>
 Array2D<T> 
 matmul(const Array2D<T>& a, const Array2D<T>& b, Array2D<T>& c) {
     
-	assert(a.ncols == b.nrows);
-    assert(a.nrows == c.nrows);
-	assert(b.ncols == c.ncols);
+	assert(a.cols() == b.rows());
+    assert(a.rows() == c.rows());
+	assert(b.cols() == c.cols());
 
     c = 0.;
 
-    for( size_t i=0; i<a.nrows; ++i ) {
-        for( size_t k=0; k<b.ncols; ++k ) {
+    for( size_t i=0; i<a.rows(); ++i ) {
+        for( size_t k=0; k<b.cols(); ++k ) {
             c(i,k) = a(i,0) * b(0,k);
         }
-        for( size_t j=1; j<a.ncols; ++j ) {
-            for( size_t  k=0; k<b.ncols; ++k ) {
+        for( size_t j=1; j<a.cols(); ++j ) {
+            for( size_t  k=0; k<b.cols(); ++k ) {
                 c(i,k) += a(i,j) * b(j,k);
             }
         }
     }
 
-    // for (size_t i = 0; i < a.nrows; i++) {
-    //     for (size_t k = 0; k < a.ncols; k++) {
-    //         for (size_t j = 0; j < b.ncols; j++) {
+    // for (size_t i = 0; i < a.rows(); i++) {
+    //     for (size_t k = 0; k < a.cols(); k++) {
+    //         for (size_t j = 0; j < b.cols(); j++) {
     //             c(i, j) += a(i, k) * b(k, j);
     //         }
     //     }
@@ -213,15 +213,15 @@ matmul(const Array2D<T>& a, const Array2D<T>& b, Array2D<T>& c) {
 template <class T>
 Array2D<T> 
 Dot(const Array2D<T>& a, const Array2D<T>& b) {
-	assert(a.ncols == b.nrows);
-    Array2D<T> c(a.nrows,b.ncols);
+	assert(a.cols() == b.rows());
+    Array2D<T> c(a.rows(),b.cols());
     c = 0.;
-    for( size_t i=0; i<a.nrows; ++i ) {
-        for( size_t k=0; k<b.ncols; ++k ) {
+    for( size_t i=0; i<a.rows(); ++i ) {
+        for( size_t k=0; k<b.cols(); ++k ) {
             c(i,k) = a(i,0) * b(0,k);
         }
-        for( size_t j=1; j<a.ncols; ++j ) {
-            for( size_t  k=0; k<b.ncols; ++k ) {
+        for( size_t j=1; j<a.cols(); ++j ) {
+            for( size_t  k=0; k<b.cols(); ++k ) {
                 c(i,k) += a(i,j) * b(j,k);
             }
         }
@@ -237,7 +237,7 @@ Dot(const Array2D<T>& a, const Array2D<T>& b) {
 // makeIdentity(size_t m) {
 //     Array2D<T> c(m,m);
 //     c = 0.;
-//     for(size_t i = 0; i < c.nrows; ++i ) {
+//     for(size_t i = 0; i < c.rows(); ++i ) {
 //         c(i,i) = 1.0;
 //     }
 //     return c;
@@ -248,14 +248,14 @@ Dot(const Array2D<T>& a, const Array2D<T>& b) {
 
 template <class T>
 T Dotscalar(const Array2D<T>& a, const Array2D<T>& b) {
-	assert(a.ncols == 1);
-	assert(b.ncols == 1);
-	assert(a.nrows == b.nrows);
+	assert(a.cols() == 1);
+	assert(b.cols() == 1);
+	assert(a.rows() == b.rows());
 
     T c;
     c = 0.;
-    for( size_t i=0; i<a.nrows; ++i ) {
-        for( size_t k=0; k<b.nrows; ++k ) {
+    for( size_t i=0; i<a.rows(); ++i ) {
+        for( size_t k=0; k<b.rows(); ++k ) {
             c += a(i,0) * b(k),0;
         }
     }
@@ -268,11 +268,11 @@ T Dotscalar(const Array2D<T>& a, const Array2D<T>& b) {
 template <class T>
 Array2D<T> 
 Cross(const Array2D<T>& a, const Array2D<T>& b) {
-	assert(a.ncols == b.nrows);
-	assert(a.ncols == 1);
-	assert(b.nrows == 1);
+	assert(a.cols() == b.rows());
+	assert(a.cols() == 1);
+	assert(b.rows() == 1);
 
-    Array2D<T> c(a.nrows,1);
+    Array2D<T> c(a.rows(),1);
 
     c(0,0) =   a(1,0)*b(2,0) - a(2,0)*b(1,0);
     c(1,0) = -(a(0,0)*b(2,0) - a(2,0)*b(0,0));
@@ -288,7 +288,7 @@ Cross(const Array2D<T>& a, const Array2D<T>& b) {
 template <class T>
 T MaxColVal(Array2D<T> A, int col) {
   T max_ = 0.0;
-  for (int i = 0; i < A.nrows; i++) {
+  for (int i = 0; i < A.rows(); i++) {
     max_ = max(max_,A(i,col));
   }
   return max_;
@@ -298,9 +298,9 @@ T MaxColVal(Array2D<T> A, int col) {
 template <class T>
 Array2D<T>
 abs( Array2D<T>& A ) {
-    Array2D<T> result(A.nrows,A.ncols);
-    for (int i = 0; i < A.storage_size; i++) {
-        result.array[i] = abs( A.array[i] );
+    Array2D<T> result(A.rows(),A.cols());
+    for (int i = 0; i < A.size(); i++) {
+        result.data()[i] = abs( A.data()[i] );
     }
     return result;
 }
@@ -322,11 +322,11 @@ GaussSeidelInv(const Array2D<T>& a,
                         Array2D<T>& m, 
                         const Array2D<T>& b) {
     
-	assert(a.ncols == b.nrows);
-    assert(a.nrows == m.nrows);
-	assert(b.ncols == m.ncols);
+	assert(a.cols() == b.rows());
+    assert(a.rows() == m.rows());
+	assert(b.cols() == m.cols());
 
-    int p = a.nrows; // a = pxp matrix
+    int p = a.rows(); // a = pxp matrix
 
 
     Array2D<T> n = m; // bad sizing.  The ans size = size(a)
@@ -371,10 +371,11 @@ Array2D<T> Array2D<T>::invert() {
 
     // Computes inverse matrix using Gaussian elimination method.
     // https://martin-thoma.com/solving-linear-equations-with-gaussian-elimination/
-    size_t n = getnrows();
+    size_t n = rows();
     Array2D& a = *this;
     
-    Array2D<T> rhs(true, n, n);
+    //Array2D<T> rhs(true, n, n);
+    Array2D<T> rhs = Array2D<T>::identity(n);
     //cout << "this is the identity: \n";
     //rhs.print();
 
@@ -462,12 +463,14 @@ Array2D<T> Array2D<T>::inverse() const {
 
     // Computes inverse matrix using Gaussian elimination method.
     // https://martin-thoma.com/solving-linear-equations-with-gaussian-elimination/
-    size_t n = getnrows();
-    Array2D& a = *this;
+    size_t n = rows();
+    //Array2D& a = *this; // const - non const bug!
+    Array2D a = *this;  // work on a copy; *this is const
     //Array2D<T> rhs = makeIdentity(n);
     // Array2D<T> rhs(n,n); 
     // rhs = makeIdentity(n);
-    Array2D<T> rhs(true, n, n);
+    //Array2D<T> rhs(true, n, n); // - now replaced by a named factory function
+    Array2D<T> rhs = Array2D<T>::identity(n);
     //cout << "is this the identity?: \n";
     //print(rhs);
 
@@ -523,7 +526,7 @@ Array2D<T> Array2D<T>::inverse() const {
 // template <typename T>
 // Array2D<T> Array2D<T>::inverse() const
 // {
-//     Array2D<T> mat(nrows,ncols);
+//     Array2D<T> mat(rows(),cols());
 //     size_t row, column, step;
 //     size_t rows = nrows;
 //     T mult;
@@ -614,9 +617,9 @@ template<typename T>
 Array2D<T> 
 operator-(Array2D<T> const& a)
 {
-    Array2D<T> result(a.nrows,a.ncols);
+    Array2D<T> result(a.rows(),a.cols());
     for (size_t k = 0; k<a.size(); ++k) {
-        result.array[k] = -1.0*a.array[k];
+        result.data()[k] = -1.0*a.data()[k];
     }
     return result;
 }

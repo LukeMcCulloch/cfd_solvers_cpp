@@ -1317,11 +1317,13 @@ cout << "DONE constructing the element-neighbor data " << endl;
          node[n1].nghbr = new Array2D<int>(1, 1);
       }
       else{
-         Array2D<int> save7 = (*node[n1].nghbr);
-         node[n1].nghbr = new Array2D<int>(node[n1].nnghbrs, 1);
-            for (size_t ra = 0; ra < save7.storage_size; ra++) {
-               (*node[n1].nghbr).array[ra] = save7.array[ra];
-            }
+         // Grow the list by one: copy into a bigger array, free the old one.
+         Array2D<int>* grown = new Array2D<int>(node[n1].nnghbrs, 1);
+         for (int ra = 0; ra < node[n1].nnghbrs - 1; ra++) {
+            (*grown)(ra) = (*node[n1].nghbr)(ra); // note: The pointers go away in the next commit (pointer members to values).
+         }
+         delete node[n1].nghbr;
+         node[n1].nghbr = grown;
       }
       (*node[n1].nghbr)( node[n1].nnghbrs - 1 ) = n2; // more fence post trickery
 
@@ -1330,13 +1332,15 @@ cout << "DONE constructing the element-neighbor data " << endl;
       node[n2].nnghbrs = node[n2].nnghbrs + 1;
       if (node[n2].nnghbrs == 1) {
          node[n2].nghbr = new Array2D<int>(1, 1);
-      }
+      }      
       else{
-         Array2D<int> save8 = (*node[n2].nghbr);
-         node[n2].nghbr = new Array2D<int>(node[n2].nnghbrs, 1);
-            for (size_t ra = 0; ra < save8.storage_size; ra++) {
-               (*node[n2].nghbr).array[ra] = save8.array[ra];
-            }
+         // Grow the list by one: copy into a bigger array, free the old one.
+         Array2D<int>* grown = new Array2D<int>(node[n2].nnghbrs, 1);
+         for (int ra = 0; ra < node[n2].nnghbrs - 1; ra++) {
+            (*grown)(ra) = (*node[n2].nghbr)(ra);
+         }
+         delete node[n2].nghbr;
+         node[n2].nghbr = grown;
       }
       (*node[n2].nghbr)( node[n2].nnghbrs - 1 ) = n1;
 
