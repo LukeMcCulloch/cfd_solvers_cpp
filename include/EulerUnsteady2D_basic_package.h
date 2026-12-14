@@ -220,28 +220,6 @@ class node_type
 public:
 
     node_type(){}
-    ~node_type(){
-
-      delete nghbr;
-      delete lsq2x2_cx;
-      delete lsq2x2_cy;
-      delete lsq5x5_cx;
-      delete lsq5x5_cy;
-      delete dx;
-      delete dy;
-      delete dw;
-
-      delete u;
-      delete du;
-      delete gradu;
-      delete w;
-      delete gradw;
-      delete res;
-
-      delete r_temp;
-      delete u_temp;
-      delete w_temp;
-    }
     //  to be read from a grid file
     real x, y;                  //nodal coordinates
     //  to be constructed in the code
@@ -251,7 +229,7 @@ public:
     int nnghbrs;   //number of neighbors
     //int,   dimension(:), pointer  :: nghbr     //list of neighbors
     //vector<int> nghbr;        //list of neighbors
-    Array2D<int>*  nghbr;       //list of neighbors
+    Array2D<int>   nghbr;       //list of neighbors
 
     int nelms;                  //number of elements
     Vector1D<int> elm;          //dynamic vector of elements
@@ -262,33 +240,33 @@ public:
     int nbmarks;                //# of boundary marks
     //  to be computed in the code
     //Below are arrays always allocated.
-    Array2D<real>* uexact;      // conservative variables
+    Array2D<real>  uexact;      // conservative variables
     real ar;                    //      Control volume aspect ratio
-    Array2D<real>* lsq2x2_cx;   //    Linear LSQ coefficient for ux
-    Array2D<real>* lsq2x2_cy;   //    Linear LSQ coefficient for uy
-    Array2D<real>* lsq5x5_cx;   // Quadratic LSQ coefficient for ux
-    Array2D<real>* lsq5x5_cy;   // Quadratic LSQ coefficient for uy
-    Array2D<real>* dx;          // Extra data used by Quadratic LSQ
-    Array2D<real>* dy;          // Extra data used by Quadratic LSQ
+    Array2D<real>  lsq2x2_cx;   //    Linear LSQ coefficient for ux
+    Array2D<real>  lsq2x2_cy;   //    Linear LSQ coefficient for uy
+    Array2D<real>  lsq5x5_cx;   // Quadratic LSQ coefficient for ux
+    Array2D<real>  lsq5x5_cy;   // Quadratic LSQ coefficient for uy
+    Array2D<real>  dx;          // Extra data used by Quadratic LSQ
+    Array2D<real>  dy;          // Extra data used by Quadratic LSQ
     //Array2D<real>* dw         // Extra data used by Quadratic LSQ
-    Array2D<real>* dw;          // Extra data used by Quadratic LSQ (2D)
+    Array2D<real>  dw;          // Extra data used by Quadratic LSQ (2D)
 
     //consertvative solution data
-    Array2D<real>* u;           // conservative variables
-    Array2D<real>* du;          //change in conservative variables
-    Array2D<real>* gradu;       // gradient of u (2D) Array2D<real>* du;          //change in conservative variables
+    Array2D<real>  u;           // conservative variables
+    Array2D<real>  du;          //change in conservative variables
+    Array2D<real>  gradu;       // gradient of u (2D) Array2D<real>  du;          //change in conservative variables
     //nonconservative
-    Array2D<real>* w;           //primitive variables(optional)
-    Array2D<real>* gradw;       //gradient of w (2D)
+    Array2D<real>  w;           //primitive variables(optional)
+    Array2D<real>  gradw;       //gradient of w (2D)
     //residual
-    Array2D<real>* res;         // residual (rhs)z
+    Array2D<real>  res;         // residual (rhs)z
     // Rieman data
     real phi;                   //limiter function (0 <= phi <= 1)
     real dt;                    //local time step
     real wsn;                   //Half the max wave speed at face
-    Array2D<real>*  r_temp;     // For GCR implementation
-    Array2D<real>*  u_temp;     // For GCR implementation
-    Array2D<real>*  w_temp;     // For GCR implementation
+    Array2D<real>   r_temp;     // For GCR implementation
+    Array2D<real>   u_temp;     // For GCR implementation
+    Array2D<real>   w_temp;     // For GCR implementation
 
     //cell_data cell; //simpler to use the class structure instead of another structure
 };
@@ -301,42 +279,30 @@ public:
     public:
 
       elm_type(){ tracked_index = 0;}
-      ~elm_type(){
-        delete vtx;
-        delete nghbr;
-        delete edge;
-        delete u;
-        delete uexact;
-        delete gradu;
-        delete res;
-        //delete vnghbr;
-        delete lsq2x2_cx;
-        delete lsq2x2_cy;
-      }
       //  to be read from a grid file
       int nvtx;                   //number of vertices
-      Array2D<int>*  vtx;         //list of vertices
+      Array2D<int>   vtx;         //list of vertices
       //  to be constructed in the code
       int nnghbrs;                //number of neighbors
-      Array2D<int>*  nghbr;       //list of neighbors
+      Array2D<int>   nghbr;       //list of neighbors
       //Vector1D<int>  nghbr;       //list of neighbors
       real x, y;                  //cell center coordinates
       real vol;                   //cell volume
 
-      Array2D<int>*  edge;        //list of edges
-      Array2D<real>* u;            //conservative variables
-      Array2D<real>* uexact;       //conservative variables
+      Array2D<int>   edge;        //list of edges
+      Array2D<real>  u;            //conservative variables
+      Array2D<real>  uexact;       //conservative variables
       //NotUsed   Array2D<real>* du       //change in conservative variables
-      Array2D<real>* gradu;        //gradient of u
-      Array2D<real>* res;          //residual (rhs)
+      Array2D<real>  gradu;        //gradient of u
+      Array2D<real>  res;          //residual (rhs)
       real dt;                     //local time step
       real wsn;                    //??
       int bmark;                   //Boundary mark
       int nvnghbrs;                //number of vertex neighbors
       Vector1D<int> vnghbr;        //dynamic vector of elements
       real ar;                     //Element volume aspect ratio
-      Array2D<real>* lsq2x2_cx;    //Linear LSQ coefficient for ux
-      Array2D<real>* lsq2x2_cy;    //Linear LSQ coefficient for uy
+      Array2D<real>  lsq2x2_cx;    //Linear LSQ coefficient for ux
+      Array2D<real>  lsq2x2_cy;    //Linear LSQ coefficient for uy
       int tracked_index;
 
 };
@@ -372,33 +338,22 @@ public:
     public:
 
       bgrid_type(){}
-      ~bgrid_type(){
-        delete bfnx;
-        delete bfny;
-        delete bfn;
-        delete bnx;
-        delete bny;
-        delete bn;
-        delete belm;
-        delete kth_nghbr_of_1;
-        delete kth_nghbr_of_2;
-      }
       //  to be read from a boundary grid file
       //char bc_type[80];     //type of boundary condition
       std::string bc_type;
       size_t nbnodes; //# of boundary nodes
-      Array2D<int>* bnode;  //list of boundary nodes
+      Array2D<int>  bnode;  //list of boundary nodes
       //  to be constructed in the code
       size_t nbfaces; //# of boundary faces
-      Array2D<real>* bfnx;  //x-component of the face outward normal
-      Array2D<real>* bfny;  //y-component of the face outward normal
-      Array2D<real>* bfn;   //magnitude of the face normal vector
-      Array2D<real>* bnx;   //x-component of the outward normal
-      Array2D<real>* bny;   //y-component of the outward normal
-      Array2D<real>* bn;    //magnitude of the normal vector
-      Array2D<int>*  belm;  //list of elm adjacent to boundary face
-      Array2D<int>*  kth_nghbr_of_1;
-      Array2D<int>*  kth_nghbr_of_2;
+      Array2D<real>  bfnx;  //x-component of the face outward normal
+      Array2D<real>  bfny;  //y-component of the face outward normal
+      Array2D<real>  bfn;   //magnitude of the face normal vector
+      Array2D<real>  bnx;   //x-component of the outward normal
+      Array2D<real>  bny;   //y-component of the outward normal
+      Array2D<real>  bn;    //magnitude of the normal vector
+      Array2D<int>   belm;  //list of elm adjacent to boundary face
+      Array2D<int>   kth_nghbr_of_1;
+      Array2D<int>   kth_nghbr_of_2;
   };
 
 //----------------------------------------------------------

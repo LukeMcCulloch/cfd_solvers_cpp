@@ -154,10 +154,10 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
 
       //   Save off the previous solution (to be used in the 2nd stage).
       for (size_t i=0; i<E2Ddata.nnodes; ++i) {
-         u0(i,0) = (*E2Ddata.node[i].u)(0);
-         u0(i,1) = (*E2Ddata.node[i].u)(1);
-         u0(i,2) = (*E2Ddata.node[i].u)(2);
-         u0(i,3) = (*E2Ddata.node[i].u)(3);
+         u0(i,0) = E2Ddata.node[i].u(0);
+         u0(i,1) = E2Ddata.node[i].u(1);
+         u0(i,2) = E2Ddata.node[i].u(2);
+         u0(i,3) = E2Ddata.node[i].u(3);
       }
       
 
@@ -196,10 +196,10 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
 
       //   Compute 1/2*(u^n + u^*)
       for (size_t i=0; i<E2Ddata.nnodes; ++i) {
-         (*E2Ddata.node[i].u)(0) = half*( (*E2Ddata.node[i].u)(0) + u0(i,0) );
-         (*E2Ddata.node[i].u)(1) = half*( (*E2Ddata.node[i].u)(1) + u0(i,1) );
-         (*E2Ddata.node[i].u)(2) = half*( (*E2Ddata.node[i].u)(2) + u0(i,2) );
-         (*E2Ddata.node[i].u)(3) = half*( (*E2Ddata.node[i].u)(3) + u0(i,3) );
+         E2Ddata.node[i].u(0) = half*( E2Ddata.node[i].u(0) + u0(i,0) );
+         E2Ddata.node[i].u(1) = half*( E2Ddata.node[i].u(1) + u0(i,1) );
+         E2Ddata.node[i].u(2) = half*( E2Ddata.node[i].u(2) + u0(i,2) );
+         E2Ddata.node[i].u(3) = half*( E2Ddata.node[i].u(3) + u0(i,3) );
       }//end do
       
 
@@ -291,10 +291,10 @@ void EulerSolver2D::Solver::eliminate_normal_mass_flux( EulerSolver2D::MainData2
             //      which is "zero y-momentum", and that's all.
             //
             if (i==1 && j==0) {
-               inode                       = (*E2Ddata.bound[i].bnode)(j);
+               inode                       = E2Ddata.bound[i].bnode(j);
                //std::cout << "shock y mmtm 0, inode = " << inode << "\n";
-               (*E2Ddata.node[inode].u)(2) = zero;                                     // Make sure zero y-momentum.
-               (*E2Ddata.node[inode].w)    = u2w( (*E2Ddata.node[inode].u) , E2Ddata );// Update primitive variables
+               E2Ddata.node[inode].u(2) = zero;                                     // Make sure zero y-momentum.
+               E2Ddata.node[inode].w    = u2w( E2Ddata.node[inode].u , E2Ddata );// Update primitive variables
                
                continue; // cycle bnodes_slip_wall // That's all we neeed. Go to the next.
 
@@ -302,16 +302,16 @@ void EulerSolver2D::Solver::eliminate_normal_mass_flux( EulerSolver2D::MainData2
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-            inode = (*E2Ddata.bound[i].bnode)(j);
-            n12(0) = (*E2Ddata.bound[i].bnx)(j);
-            n12(1) = (*E2Ddata.bound[i].bny)(j);
+            inode = E2Ddata.bound[i].bnode(j);
+            n12(0) = E2Ddata.bound[i].bnx(j);
+            n12(1) = E2Ddata.bound[i].bny(j);
 
-            normal_mass_flux = (*E2Ddata.node[inode].u)(1)*n12(0) + (*E2Ddata.node[inode].u)(2)*n12(1); //tlm fixed
+            normal_mass_flux = E2Ddata.node[inode].u(1)*n12(0) + E2Ddata.node[inode].u(2)*n12(1); //tlm fixed
 
-            (*E2Ddata.node[inode].u)(1) = (*E2Ddata.node[inode].u)(1) - normal_mass_flux * n12(0);
-            (*E2Ddata.node[inode].u)(2) = (*E2Ddata.node[inode].u)(2) - normal_mass_flux * n12(1);
+            E2Ddata.node[inode].u(1) = E2Ddata.node[inode].u(1) - normal_mass_flux * n12(0);
+            E2Ddata.node[inode].u(2) = E2Ddata.node[inode].u(2) - normal_mass_flux * n12(1);
 
-            (*E2Ddata.node[inode].w)    = u2w( (*E2Ddata.node[inode].u) , E2Ddata );
+            E2Ddata.node[inode].w    = u2w( E2Ddata.node[inode].u , E2Ddata );
 
          }//end loop bnodes_slip_wall
 
@@ -385,11 +385,11 @@ void EulerSolver2D::Solver::initial_solution_shock_diffraction(
 
       // Set the initial solution: set the pre-shock state inside the domain.
 
-      (*E2Ddata.node[i].w)(0) = rho0;
-      (*E2Ddata.node[i].w)(1) = u0;
-      (*E2Ddata.node[i].w)(2) = v0;
-      (*E2Ddata.node[i].w)(3) = p0;
-      (*E2Ddata.node[i].u) = w2u( (*E2Ddata.node[i].w), E2Ddata);
+      E2Ddata.node[i].w(0) = rho0;
+      E2Ddata.node[i].w(1) = u0;
+      E2Ddata.node[i].w(2) = v0;
+      E2Ddata.node[i].w(3) = p0;
+      E2Ddata.node[i].u = w2u( E2Ddata.node[i].w, E2Ddata);
       //
    }
  }  // end function initial_solution_shock_diffraction
@@ -447,9 +447,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
 
    for (size_t i=0; i<E2Ddata.nnodes; ++i) {
       // for (size_t j=0; j<E2Ddata.nq; ++j) {
-      //    (*E2Ddata.node[i].gradw)(j) = zero;
+      //    E2Ddata.node[i].gradw(j) = zero;
       // }
-      (*E2Ddata.node[i].gradw) = 0.0;
+      E2Ddata.node[i].gradw = 0.0;
    }
 
    //  Perform LSQ gradient computations in the premitive variables w=[rho,u,v,p]:
@@ -463,11 +463,11 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
 
    for (size_t i=0; i<E2Ddata.nnodes; ++i) {
       // for (size_t j=0; j<E2Ddata.nq; ++j) {
-      //    (*E2Ddata.node[i].res)(j) = zero;
-      //    //std::cout << "E2Ddata.node[i].res(j)= " << (*E2Ddata.node[i].res)(j) << "\n";
-      //    //std::cout << "E2Ddata.node[i].gradw(j)= " << (*E2Ddata.node[i].gradw)(j) << "\n";
+      //    E2Ddata.node[i].res(j) = zero;
+      //    //std::cout << "E2Ddata.node[i].res(j)= " << E2Ddata.node[i].res(j) << "\n";
+      //    //std::cout << "E2Ddata.node[i].gradw(j)= " << E2Ddata.node[i].gradw(j) << "\n";
       // }
-      (*E2Ddata.node[i].res) = 0.0;
+      E2Ddata.node[i].res = 0.0;
       E2Ddata.node[i].wsn = zero;
    }
    // Flux computation across internal edges (to be accumulated in res(:))
@@ -505,8 +505,8 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //        So, it is equivalent to the solution difference.
 
       for  (int j=0; j< E2Ddata.nq; ++j){ 
-         dwL(j) = ( (*E2Ddata.node[node1].gradw)(j,ix)*e12(ix) + (*E2Ddata.node[node1].gradw)(j,iy) * e12(iy) )*half*mag_e12;
-         dwR(j) = ( (*E2Ddata.node[node2].gradw)(j,ix)*e12(ix) + (*E2Ddata.node[node2].gradw)(j,iy) * e12(iy) )*half*mag_e12;
+         dwL(j) = ( E2Ddata.node[node1].gradw(j,ix)*e12(ix) + E2Ddata.node[node1].gradw(j,iy) * e12(iy) )*half*mag_e12;
+         dwR(j) = ( E2Ddata.node[node2].gradw(j,ix)*e12(ix) + E2Ddata.node[node2].gradw(j,iy) * e12(iy) )*half*mag_e12;
       }
       //  It is now limiter time!
       
@@ -516,7 +516,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //    std::cout << "node1 = " << node1 << "\n";
       //    std::cout << "node2 = " << node2 << "\n";
       //    std::cout << "w = \n";
-      //    (*E2Ddata.node[node2].w).print();
+      //    E2Ddata.node[node2].w.print();
 
       //    // std::cout << "dwL = \n";
       //    // dwL.print();
@@ -537,8 +537,8 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          //std::cout << "limiter = none \n";
 
          //  Simple linear extrapolation
-         wL = (*E2Ddata.node[node1].w) + dwL;
-         wR = (*E2Ddata.node[node2].w) - dwR;
+         wL = E2Ddata.node[node1].w + dwL;
+         wR = E2Ddata.node[node2].w - dwR;
 
 
       //  (2) UMUSCL-type limiters: simple 1D limiting.
@@ -556,12 +556,12 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          //            so that the average (dwm+dwp)/2 will be the central-difference just like in 1D.
 
          //     Edge derivative
-         dwij = half*( (*E2Ddata.node[node2].w) - (*E2Ddata.node[node1].w) );
+         dwij = half*( E2Ddata.node[node2].w - E2Ddata.node[node1].w );
 
          // //     Left face value (wL) with the Van Albada limiter
          dwm  = two*dwL-dwij;
          dwp  = dwij;
-         wL  = (*E2Ddata.node[node1].w) + va_slope_limiter(E2Ddata, dwm,dwp,mag_e12);
+         wL  = E2Ddata.node[node1].w + va_slope_limiter(E2Ddata, dwm,dwp,mag_e12);
          
 
 
@@ -612,15 +612,15 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //    std::cout << "va_slope_limiter, actual  = \n";
       //    dummy.print();
       //    std::cout << "(node[node1].w) =  \n";
-      //    (*E2Ddata.node[node1].w).print();
+      //    E2Ddata.node[node1].w.print();
       //    std::cout << "(node[node2].w) =  \n";
-      //    (*E2Ddata.node[node2].w).print();
+      //    E2Ddata.node[node2].w.print();
       // }
 
          //     Right face value (wR) with the Van Albada limiter
          dwm  = -(two*dwR-dwij);
          dwp  = -dwij;
-         wR = (*E2Ddata.node[node2].w) + va_slope_limiter(E2Ddata, dwm,dwp,mag_e12);
+         wR = E2Ddata.node[node2].w + va_slope_limiter(E2Ddata, dwm,dwp,mag_e12);
 
          
          // if (node1 == 5151 && node2 == 5050) {
@@ -670,9 +670,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          //    std::cout << "va_slope_limiter, actual  = \n";
          //    dummy.print();
          //    std::cout << "(node[node1].w) =  \n";
-         //    (*E2Ddata.node[node1].w).print();
+         //    E2Ddata.node[node1].w.print();
          //    std::cout << "(node[node2].w) =  \n";
-         //    (*E2Ddata.node[node2].w).print();
+         //    E2Ddata.node[node2].w.print();
          // }
 
       //  (3) No other limiters available.
@@ -726,9 +726,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          std::cout << "v2 = " << n2 << "\n";
          std::cout << "\n residuals before update: \n";
          std::cout << "res[n1] =  \n";
-         (*E2Ddata.node[n1].res).print();
+         E2Ddata.node[n1].res.print();
          std::cout << "res[n2] =  \n";
-         (*E2Ddata.node[n2].res).print();
+         E2Ddata.node[n2].res.print();
       */
 
       // if (node1 == 5151 && node2 == 5050) {
@@ -737,15 +737,15 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //    std::cout << "node2 = " << node2 << "\n";
       //    std::cout << "\n residuals before update: \n";
       //    std::cout << "res[node1] =  \n";
-      //    (*E2Ddata.node[node1].res).print();
+      //    E2Ddata.node[node1].res.print();
       //    std::cout << "res[node2] =  \n";
-      //    (*E2Ddata.node[node2].res).print();
+      //    E2Ddata.node[node2].res.print();
       // }
 
       //  Add the flux multiplied by the magnitude of the directed area vector to node1,
       //  and accumulate the max wave speed quantity for use in the time step calculation.
 
-      (*E2Ddata.node[node1].res) = (*E2Ddata.node[node1].res)  +  num_flux * mag_n12;
+      E2Ddata.node[node1].res = E2Ddata.node[node1].res  +  num_flux * mag_n12;
       E2Ddata.node[node1].wsn = E2Ddata.node[node1].wsn  +       wsn * mag_n12;
 
       // Subtract the flux multiplied by the magnitude of the directed area vector from node2,
@@ -753,7 +753,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //
       // NOTE: Subtract because the outward face normal is -n12 for the node2.
 
-      (*E2Ddata.node[node2].res) = (*E2Ddata.node[node2].res)  -  num_flux * mag_n12;
+      E2Ddata.node[node2].res = E2Ddata.node[node2].res  -  num_flux * mag_n12;
       E2Ddata.node[node2].wsn = E2Ddata.node[node2].wsn  +       wsn * mag_n12;
 
 
@@ -786,9 +786,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //    wR.print();
 
       //    std::cout << "res[node1] =  \n";
-      //    (*E2Ddata.node[node1].res).print();
+      //    E2Ddata.node[node1].res.print();
       //    std::cout << "res[node2] =  \n";
-      //    (*E2Ddata.node[node2].res).print();
+      //    E2Ddata.node[node2].res.print();
       //    std::cout << "w[node1] = " << E2Ddata.node[node1].wsn << "\n";
       //    std::cout << "w[node1] = " << E2Ddata.node[node2].wsn << "\n";
       //    std::cout << "--------------------------- \n\n";
@@ -851,16 +851,16 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          //std::cout << "bc = freestream \n";
          for (size_t j=0; j<E2Ddata.bound[i].nbfaces; ++j) { //freestream condition
 
-            n1 = (*E2Ddata.bound[i].bnode)(j  );  //Left node
-            n2 = (*E2Ddata.bound[i].bnode)(j+1);  //Right node
-            n12(0) = (*E2Ddata.bound[i].bfnx)(j);     //x-component of the unit face normal vector
-            n12(1) = (*E2Ddata.bound[i].bfny)(j);     //y-component of the unit face normal vector
-            mag_e12 = (*E2Ddata.bound[i].bfn)(j)*half; //Half length of the boundary face, j.
+            n1 = E2Ddata.bound[i].bnode(j  );  //Left node
+            n2 = E2Ddata.bound[i].bnode(j+1);  //Right node
+            n12(0) = E2Ddata.bound[i].bfnx(j);     //x-component of the unit face normal vector
+            n12(1) = E2Ddata.bound[i].bfny(j);     //y-component of the unit face normal vector
+            mag_e12 = E2Ddata.bound[i].bfn(j)*half; //Half length of the boundary face, j.
             
             
 
             //  1. Left node
-            wL = (*E2Ddata.node[n1].w);
+            wL = E2Ddata.node[n1].w;
             wR(0) = E2Ddata.rho_inf;
             wR(1) = E2Ddata.u_inf;
             wR(2) = E2Ddata.v_inf;
@@ -870,7 +870,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
             E2Ddata.node[n1].wsn = E2Ddata.node[n1].wsn + wsn*mag_e12;
 
             //   2. Right node
-            wL = (*E2Ddata.node[n2].w);
+            wL = E2Ddata.node[n2].w;
             wR(0) = E2Ddata.rho_inf;
             wR(1) = E2Ddata.u_inf;
             wR(2) = E2Ddata.v_inf;
@@ -886,9 +886,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //    std::cout << "v2 = " << n2 << "\n";
       //    std::cout << "\n residuals before update: \n";
       //    std::cout << "res[n1] =  \n";
-      //    (*E2Ddata.node[n1].res).print();
+      //    E2Ddata.node[n1].res.print();
       //    std::cout << "res[n2] =  \n";
-      //    (*E2Ddata.node[n2].res).print();
+      //    E2Ddata.node[n2].res.print();
 
       //    // std::cout << "dwL = \n";
       //    // dwL.print();
@@ -903,17 +903,17 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
 
 
             //   3. Add contributions to the two nodes (See Nishikawa AIAA2010-5093)
-            boundary_elm = (*E2Ddata.bound[i].belm)(j);
+            boundary_elm = E2Ddata.bound[i].belm(j);
 
             if  (E2Ddata.elm[boundary_elm].nvtx == 3) { //Triangle
 
-               (*E2Ddata.node[n1].res) = (*E2Ddata.node[n1].res) + (5.0*bfluxL + bfluxR)/6.0*mag_e12;
-               (*E2Ddata.node[n2].res )= (*E2Ddata.node[n2].res) + (5.0*bfluxR + bfluxL)/6.0*mag_e12;
+               E2Ddata.node[n1].res = E2Ddata.node[n1].res + (5.0*bfluxL + bfluxR)/6.0*mag_e12;
+               E2Ddata.node[n2].res = E2Ddata.node[n2].res + (5.0*bfluxR + bfluxL)/6.0*mag_e12;
 
             } else if (E2Ddata.elm[boundary_elm].nvtx == 4) { //Quad
 
-               (*E2Ddata.node[n1].res) = (*E2Ddata.node[n1].res) + bfluxL*mag_e12;
-               (*E2Ddata.node[n2].res) = (*E2Ddata.node[n2].res) + bfluxR*mag_e12;
+               E2Ddata.node[n1].res = E2Ddata.node[n1].res + bfluxL*mag_e12;
+               E2Ddata.node[n2].res = E2Ddata.node[n2].res + bfluxR*mag_e12;
 
             } else {
 
@@ -937,9 +937,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //    std::cout << "wave speed = " << wsn << "\n";
       //    std::cout << "\n residuals after update: \n";
       //    std::cout << "res[n1] =  \n";
-      //    (*E2Ddata.node[n1].res).print();
+      //    E2Ddata.node[n1].res.print();
       //    std::cout << "res[n2] =  \n";
-      //    (*E2Ddata.node[n2].res).print();
+      //    E2Ddata.node[n2].res.print();
       //    std::cout << "w[n1] = " << E2Ddata.node[n1].wsn << "\n";
       //    std::cout << "w[n2] = " << E2Ddata.node[n2].wsn << "\n";
       //    std::cout << "--------------------------- \n\n";
@@ -976,28 +976,28 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          for (size_t j=0; j<E2Ddata.bound[i].nbfaces; ++j) { //slip wall(part of it anyway) and outflow supersonic
             
             //bnodes_slip_wall
-            n1 = (*E2Ddata.bound[i].bnode)(j);   // Left node
-            n2 = (*E2Ddata.bound[i].bnode)(j+1); // Right node
-            n12(0) = (*E2Ddata.bound[i].bfnx)(j);
-            n12(1) = (*E2Ddata.bound[i].bfny)(j);
-            mag_e12 = (*E2Ddata.bound[i].bfn)(j)*half;
+            n1 = E2Ddata.bound[i].bnode(j);   // Left node
+            n2 = E2Ddata.bound[i].bnode(j+1); // Right node
+            n12(0) = E2Ddata.bound[i].bfnx(j);
+            n12(1) = E2Ddata.bound[i].bfny(j);
+            mag_e12 = E2Ddata.bound[i].bfn(j)*half;
 
             //   1. Left node
-            wL = (*E2Ddata.node[n1].w);
+            wL = E2Ddata.node[n1].w;
             wR = wL;
             roe(E2Ddata,wL,wR,n12, num_flux,wsn);
             bfluxL = num_flux;
             E2Ddata.node[n1].wsn = E2Ddata.node[n1].wsn + wsn*mag_e12;
 
             //   2. Right node
-            wL = (*E2Ddata.node[n2].w);
+            wL = E2Ddata.node[n2].w;
             wR = wL;
             roe(E2Ddata,wL,wR,n12, num_flux,wsn);
             bfluxR = num_flux;
             E2Ddata.node[n2].wsn = E2Ddata.node[n2].wsn + wsn*mag_e12;
 
             //   3. Add contributions to the two nodes (See Nishikawa AIAA2010-5093)
-            boundary_elm = (*E2Ddata.bound[i].belm)(j);
+            boundary_elm = E2Ddata.bound[i].belm(j);
             
             //fixed wall 1.0
             //if (n1 == 5050 || n2 == 5050){
@@ -1006,20 +1006,20 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
                // std::cout << "v2 = " << n2 << "\n";
                // std::cout << "\n residuals before update: \n";
                // std::cout << "res[n1] =  \n";
-               // (*E2Ddata.node[n1].res).print();
+               // E2Ddata.node[n1].res.print();
                // std::cout << "res[n2] =  \n";
-               // (*E2Ddata.node[n2].res).print();
+               // E2Ddata.node[n2].res.print();
             //}
 
             if     (E2Ddata.elm[boundary_elm].nvtx == 3) { //Triangle
 
-               (*E2Ddata.node[n1].res) = (*E2Ddata.node[n1].res) + (5.0*bfluxL + bfluxR)/6.0*mag_e12;
-               (*E2Ddata.node[n2].res) = (*E2Ddata.node[n2].res) + (5.0*bfluxR + bfluxL)/6.0*mag_e12;
+               E2Ddata.node[n1].res = E2Ddata.node[n1].res + (5.0*bfluxL + bfluxR)/6.0*mag_e12;
+               E2Ddata.node[n2].res = E2Ddata.node[n2].res + (5.0*bfluxR + bfluxL)/6.0*mag_e12;
 
             } else if (E2Ddata.elm[boundary_elm].nvtx == 4) { //Quad
 
-               (*E2Ddata.node[n1].res) = (*E2Ddata.node[n1].res) + bfluxL*mag_e12;
-               (*E2Ddata.node[n2].res) = (*E2Ddata.node[n2].res) + bfluxR*mag_e12;
+               E2Ddata.node[n1].res = E2Ddata.node[n1].res + bfluxL*mag_e12;
+               E2Ddata.node[n2].res = E2Ddata.node[n2].res + bfluxR*mag_e12;
 
             } else {
 
@@ -1040,9 +1040,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
                // std::cout << "wave speed = " << wsn << "\n";
                // std::cout << "\n residuals after update: \n";
                // std::cout << "res[n1] =  \n";
-               // (*E2Ddata.node[n1].res).print();
+               // E2Ddata.node[n1].res.print();
                // std::cout << "res[n2] =  \n";
-               // (*E2Ddata.node[n2].res).print();
+               // E2Ddata.node[n2].res.print();
                // std::cout << "w[n1] = " << E2Ddata.node[n1].wsn << "\n";
                // std::cout << "w[n2] = " << E2Ddata.node[n2].wsn << "\n";
                // std::cout << "--------------------------- \n\n";
@@ -1065,14 +1065,14 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          //bnodes_outflow : do j = 1, E2Ddata.bound[i].nbfaces
          for (size_t j=0; j<E2Ddata.bound[i].nbfaces; ++j) { 
 
-            n1 = (*E2Ddata.bound[i].bnode)(j);   // Left node
-            n2 = (*E2Ddata.bound[i].bnode)(j+1); // Right node
-            n12(0) = (*E2Ddata.bound[i].bfnx)(j);
-            n12(1) = (*E2Ddata.bound[i].bfny)(j);
-            mag_e12 = (*E2Ddata.bound[i].bfn)(j)*half;
+            n1 = E2Ddata.bound[i].bnode(j);   // Left node
+            n2 = E2Ddata.bound[i].bnode(j+1); // Right node
+            n12(0) = E2Ddata.bound[i].bfnx(j);
+            n12(1) = E2Ddata.bound[i].bfny(j);
+            mag_e12 = E2Ddata.bound[i].bfn(j)*half;
 
             //   1. Left node
-            wL = (*E2Ddata.node[n1].w);
+            wL = E2Ddata.node[n1].w;
             wR    = wL;
             wR(3) = E2Ddata.p_inf; //Fix the pressure
             roe(E2Ddata,wL,wR,n12, num_flux,wsn);
@@ -1080,7 +1080,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
             E2Ddata.node[n1].wsn = E2Ddata.node[n1].wsn + wsn*mag_e12;
 
             //   2. Right node
-            wL = (*E2Ddata.node[n2].w);
+            wL = E2Ddata.node[n2].w;
             wR = wL;
             wR(3) = E2Ddata.p_inf; //Fix the pressure
             roe(E2Ddata,wL,wR,n12, num_flux,wsn);
@@ -1090,17 +1090,17 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
             //   3. Add contributions to the two nodes (See Nishikawa AIAA2010-5093)
             
             //   3. Add contributions to the two nodes (See Nishikawa AIAA2010-5093)
-            boundary_elm = (*E2Ddata.bound[i].belm)(j);
+            boundary_elm = E2Ddata.bound[i].belm(j);
 
             if (E2Ddata.elm[boundary_elm].nvtx == 3) { //Triangle
 
-               (*E2Ddata.node[n1].res) = (*E2Ddata.node[n1].res) + (5.0*bfluxL + bfluxR)/6.0*mag_e12;
-               (*E2Ddata.node[n2].res) = (*E2Ddata.node[n2].res) + (5.0*bfluxR + bfluxL)/6.0*mag_e12;
+               E2Ddata.node[n1].res = E2Ddata.node[n1].res + (5.0*bfluxL + bfluxR)/6.0*mag_e12;
+               E2Ddata.node[n2].res = E2Ddata.node[n2].res + (5.0*bfluxR + bfluxL)/6.0*mag_e12;
 
             } else if (E2Ddata.elm[boundary_elm].nvtx == 4) { //Quad
 
-               (*E2Ddata.node[n1].res) = (*E2Ddata.node[n1].res) + bfluxL*mag_e12;
-               (*E2Ddata.node[n2].res) = (*E2Ddata.node[n2].res) + bfluxR*mag_e12;
+               E2Ddata.node[n1].res = E2Ddata.node[n1].res + bfluxL*mag_e12;
+               E2Ddata.node[n2].res = E2Ddata.node[n2].res + bfluxR*mag_e12;
 
             } else {
 
@@ -1126,9 +1126,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //    num_flux.print();
       //    std::cout << "wave speed = " << wsn << "\n";
       //    std::cout << "res[n1] =  \n";
-      //    (*E2Ddata.node[n1].res).print();
+      //    E2Ddata.node[n1].res.print();
       //    std::cout << "res[n1] =  \n";
-      //    (*E2Ddata.node[n2].res).print();
+      //    E2Ddata.node[n2].res.print();
       //    std::cout << "w[n1] = " << E2Ddata.node[n1].wsn << "\n";
       //    std::cout << "w[n2] = " << E2Ddata.node[n2].wsn << "\n";
       //    std::cout << "--------------------------- \n\n";
@@ -1167,17 +1167,17 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          
             //std::cout << "j = " << j << " \n";
 
-            n1 = (*E2Ddata.bound[i].bnode)(j);   // Left node
+            n1 = E2Ddata.bound[i].bnode(j);   // Left node
             //std::cout << "n1 = " << n1 << " \n";
 
 
-            //std::cout << "(*E2Ddata.bound[i].bfnx)(j) = " << (*E2Ddata.bound[i].bnx)(j) << " \n";
-            n12(0) = (*E2Ddata.bound[i].bnx)(j);
+            //std::cout << "E2Ddata.bound[i].bfnx(j) = " << E2Ddata.bound[i].bnx(j) << " \n";
+            n12(0) = E2Ddata.bound[i].bnx(j);
             //std::cout << "n12 = " << n12(0) << " \n";
 
             
-            //std::cout << "(*E2Ddata.bound[i].bfny)(j) = " << (*E2Ddata.bound[i].bny)(j) << " \n";
-            n12(1) = (*E2Ddata.bound[i].bny)(j);
+            //std::cout << "E2Ddata.bound[i].bfny(j) = " << E2Ddata.bound[i].bny(j) << " \n";
+            n12(1) = E2Ddata.bound[i].bny(j);
             //std::cout << "n12 = " << n12(1) << " \n";
             //n12.print();
             
@@ -1192,7 +1192,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
                // // n12.print();
                // // std::cout << "mag_n12 = " << mag_n12 << "\n";
                // std::cout << "before fix!  res[n1] =  \n";
-               // (*E2Ddata.node[n1].res).print();
+               // E2Ddata.node[n1].res.print();
             // }
             //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             // THIS IS A SPECIAL TREATMENT FOR SHOCK DIFFRACTION PROBLEM.
@@ -1200,7 +1200,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
 
             if (i==1 && j==0) {
                //std::cout << "shock y mmtm 0, n1 = " << n1 << "\n";
-               (*E2Ddata.node[n1].res)(2) = zero; // Make sure no updates to y-momentum.
+               E2Ddata.node[n1].res(2) = zero; // Make sure no updates to y-momentum.
                //cycle 
                continue; // That's all we neeed. Go to the next bnodes_slip_wall2 
             }//endif
@@ -1211,9 +1211,9 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
             //    after the solution update.
             //std::cout << "zeroing the momentum.... \n";
                
-            norm_momentum = (*E2Ddata.node[n1].res)(1)*n12(0) + (*E2Ddata.node[n1].res)(2)*n12(1);
-            (*E2Ddata.node[n1].res)(1) = (*E2Ddata.node[n1].res)(1) - norm_momentum*n12(0);
-            (*E2Ddata.node[n1].res)(2) = (*E2Ddata.node[n1].res)(2) - norm_momentum*n12(1);
+            norm_momentum = E2Ddata.node[n1].res(1)*n12(0) + E2Ddata.node[n1].res(2)*n12(1);
+            E2Ddata.node[n1].res(1) = E2Ddata.node[n1].res(1) - norm_momentum*n12(0);
+            E2Ddata.node[n1].res(2) = E2Ddata.node[n1].res(2) - norm_momentum*n12(1);
             //std::cout << "zeroed the momentum \n";
 
             
@@ -1225,7 +1225,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
                // // n12.print();
                // // std::cout << "mag_n12 = " << mag_n12 << "\n";
                // std::cout << "after fix!  res[n1] =  \n";
-               // (*E2Ddata.node[n1].res).print();
+               // E2Ddata.node[n1].res.print();
                // std::cout << "--------------------------- \n\n";
                // std::cout << "--------------------------- \n\n";
             // }
@@ -1240,7 +1240,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
 
    for (size_t i=0; i<E2Ddata.nnodes; ++i) {
 
-      (*E2Ddata.node[i].res) = -(*E2Ddata.node[i].res);
+      E2Ddata.node[i].res = -E2Ddata.node[i].res;
 
    }//end do nodes3
 
@@ -1331,17 +1331,17 @@ void EulerSolver2D::Solver::update_solution( EulerSolver2D::MainData2D& E2Ddata,
 
    for (size_t i=0; i<E2Ddata.nnodes; ++i) {
       
-   //(*E2Ddata.node[i].res).print();
+   //E2Ddata.node[i].res.print();
 
       //   Solution change based on the global time stepping 
       // NOTE: Now the solution and the clock advance by the same dt
-      //(*E2Ddata.node[i].du) = (CFL*coeff*dt/E2Ddata.node[i].vol) * (*E2Ddata.node[i].res);
-      (*E2Ddata.node[i].du) = (coeff*dt/E2Ddata.node[i].vol) * (*E2Ddata.node[i].res); // moving location of CFL to the return of dt
+      //E2Ddata.node[i].du = (CFL*coeff*dt/E2Ddata.node[i].vol) * E2Ddata.node[i].res;
+      E2Ddata.node[i].du = (coeff*dt/E2Ddata.node[i].vol) * E2Ddata.node[i].res; // moving location of CFL to the return of dt
 
 
       //   Solution update
-      (*E2Ddata.node[i].u) = (*E2Ddata.node[i].u) + (*E2Ddata.node[i].du); // make changes                                // Make sure zero y-momentum.
-      (*E2Ddata.node[i].w) = u2w( (*E2Ddata.node[i].u) , E2Ddata );// Update primitive variables
+      E2Ddata.node[i].u = E2Ddata.node[i].u + E2Ddata.node[i].du; // make changes                                // Make sure zero y-momentum.
+      E2Ddata.node[i].w = u2w( E2Ddata.node[i].u , E2Ddata );// Update primitive variables
           
    }
    
@@ -1352,12 +1352,12 @@ void EulerSolver2D::Solver::update_solution( EulerSolver2D::MainData2D& E2Ddata,
    for (size_t b=0; b<E2Ddata.nbound; ++b) {
       if (E2Ddata.bound[b].bc_type != "freestream") continue;
       for (int j=0; j<E2Ddata.bound[b].nbnodes; ++j) {
-         int k = (*E2Ddata.bound[b].bnode)(j);
-         (*E2Ddata.node[k].w)(0) = E2Ddata.rho_inf;
-         (*E2Ddata.node[k].w)(1) = E2Ddata.u_inf;
-         (*E2Ddata.node[k].w)(2) = E2Ddata.v_inf;
-         (*E2Ddata.node[k].w)(3) = E2Ddata.p_inf;
-         (*E2Ddata.node[k].u) = w2u( (*E2Ddata.node[k].w), E2Ddata );
+         int k = E2Ddata.bound[b].bnode(j);
+         E2Ddata.node[k].w(0) = E2Ddata.rho_inf;
+         E2Ddata.node[k].w(1) = E2Ddata.u_inf;
+         E2Ddata.node[k].w(2) = E2Ddata.v_inf;
+         E2Ddata.node[k].w(3) = E2Ddata.p_inf;
+         E2Ddata.node[k].u = w2u( E2Ddata.node[k].w, E2Ddata );
       }
    }
 
@@ -1397,7 +1397,7 @@ void EulerSolver2D::Solver::residual_norm( EulerSolver2D::MainData2D& E2Ddata, A
    for (size_t i=0; i<E2Ddata.nnodes; ++i) {
    //--------------------------------------------------------------------------------
       for (size_t j=0; j<E2Ddata.nq; ++j){
-         residual(j) = std::abs( (*E2Ddata.node[i].res)(j)/E2Ddata.node[i].vol );      //Divided residual
+         residual(j) = std::abs( E2Ddata.node[i].res(j)/E2Ddata.node[i].vol );      //Divided residual
          res_norm_data(j,0) = res_norm_data(j,0)    + residual(j);               //L1   norm
          res_norm_data(j,1) = res_norm_data(j,1)    + residual(j)*residual(j);   //L2   norm
          res_norm_data(j,2) = std::max(res_norm_data(j,2), residual(j));         //Linf norm
@@ -1701,9 +1701,9 @@ void EulerSolver2D::Solver::compute_lsq_coeff_nc(EulerSolver2D::MainData2D& E2Dd
       for (size_t i = 0; i < E2Ddata.nnodes; i++) {
 
          //my_alloc_p2_ptr(node[i].lsq2x2_cx,node[i].nnghbrs)
-         E2Ddata.node[i].lsq2x2_cx = new Array2D<real>( E2Ddata.node[i].nnghbrs, 1 );
+         E2Ddata.node[i].lsq2x2_cx = Array2D<real>( E2Ddata.node[i].nnghbrs, 1 );
          //my_alloc_p2_ptr(node[i].lsq2x2_cy,node[i].nnghbrs)
-         E2Ddata.node[i].lsq2x2_cy = new Array2D<real>( E2Ddata.node[i].nnghbrs, 1 );
+         E2Ddata.node[i].lsq2x2_cy = Array2D<real>( E2Ddata.node[i].nnghbrs, 1 );
          lsq01_2x2_coeff_nc(E2Ddata, i);
 
       }
@@ -1719,7 +1719,7 @@ void EulerSolver2D::Solver::compute_lsq_coeff_nc(EulerSolver2D::MainData2D& E2Dd
       ii = 0;
       //loop node[i].nnghbrs;
       for (size_t k = 0; k < E2Ddata.node[i].nnghbrs; k++) {
-         in = (*E2Ddata.node[i].nghbr)(k);
+         in = E2Ddata.node[i].nghbr(k);
          //loop E2Ddata.node[in].nnghbrs;
          for (size_t ell = 0; ell < E2Ddata.node[in].nnghbrs; ell++) {
             ii = ii + 1;
@@ -1727,18 +1727,18 @@ void EulerSolver2D::Solver::compute_lsq_coeff_nc(EulerSolver2D::MainData2D& E2Dd
       }//nghbr
 
    //   call my_alloc_p2_ptr(node(i)%lsq5x5_cx, ii)
-      E2Ddata.node[i].lsq5x5_cx = new Array2D<real>(ii,1);
+      E2Ddata.node[i].lsq5x5_cx = Array2D<real>(ii,1);
    //   call my_alloc_p2_ptr(node(i)%lsq5x5_cy, ii)
-      E2Ddata.node[i].lsq5x5_cy = new Array2D<real>(ii,1);
+      E2Ddata.node[i].lsq5x5_cy = Array2D<real>(ii,1);
    //   call my_alloc_p2_ptr(node(i)%dx,node(i)%nnghbrs)
-      //E2Ddata.node[i].dx = new Array2D<real>(E2Ddata.node[i].nnghbrs+1,1);
-      E2Ddata.node[i].dx = new Array2D<real>(E2Ddata.node[i].nnghbrs,1);
+      //E2Ddata.node[i].dx = Array2D<real>(E2Ddata.node[i].nnghbrs+1,1);
+      E2Ddata.node[i].dx = Array2D<real>(E2Ddata.node[i].nnghbrs,1);
    //   call my_alloc_p2_ptr(node(i)%dy,node(i)%nnghbrs)
-      //E2Ddata.node[i].dy = new Array2D<real>(E2Ddata.node[i].nnghbrs+1,1);
-      E2Ddata.node[i].dy = new Array2D<real>(E2Ddata.node[i].nnghbrs,1);
+      //E2Ddata.node[i].dy = Array2D<real>(E2Ddata.node[i].nnghbrs+1,1);
+      E2Ddata.node[i].dy = Array2D<real>(E2Ddata.node[i].nnghbrs,1);
    //   call my_alloc_p2_matrix_ptr(node(i)%dw, nq,node(i)%nnghbrs)
-      //E2Ddata.node[i].dw = new Array2D<real>(E2Ddata.nq, E2Ddata.node[i].nnghbrs+1);
-      E2Ddata.node[i].dw = new Array2D<real>(E2Ddata.nq, E2Ddata.node[i].nnghbrs);
+      //E2Ddata.node[i].dw = Array2D<real>(E2Ddata.nq, E2Ddata.node[i].nnghbrs+1);
+      E2Ddata.node[i].dw = Array2D<real>(E2Ddata.nq, E2Ddata.node[i].nnghbrs);
 
    }//end do
 
@@ -1787,7 +1787,7 @@ void EulerSolver2D::Solver::check_lsq_coeff_nc(EulerSolver2D::MainData2D& E2Ddat
    for (size_t i = 0; i < E2Ddata.nnodes; i++) {
       x = E2Ddata.node[i].x;
       y = E2Ddata.node[i].y;
-      (*E2Ddata.node[i].w)(ivar) = one*x + two*y;
+      E2Ddata.node[i].w(ivar) = one*x + two*y;
    }
 
 //  (2). Compute the gradient by linear LSQ
@@ -1807,10 +1807,10 @@ void EulerSolver2D::Solver::check_lsq_coeff_nc(EulerSolver2D::MainData2D& E2Ddat
 
    //loop nnodes
    for (size_t i = 0; i < E2Ddata.nnodes; i++) {
-      //cout << " (*E2Ddata.node[i].gradw)(ivar,ix) = " << (*E2Ddata.node[i].gradw)(ivar,ix) << endl;
-      //cout << " (*E2Ddata.node[i].gradw)(ivar,iy) = " << (*E2Ddata.node[i].gradw)(ivar,iy) << endl;
-      error_max_wx = max( std::abs( (*E2Ddata.node[i].gradw)(ivar,ix) - one )/one, error_max_wx );
-      error_max_wy = max( std::abs( (*E2Ddata.node[i].gradw)(ivar,iy) - two )/two, error_max_wy );
+      //cout << " E2Ddata.node[i].gradw(ivar,ix) = " << E2Ddata.node[i].gradw(ivar,ix) << endl;
+      //cout << " E2Ddata.node[i].gradw(ivar,iy) = " << E2Ddata.node[i].gradw(ivar,iy) << endl;
+      error_max_wx = max( std::abs( E2Ddata.node[i].gradw(ivar,ix) - one )/one, error_max_wx );
+      error_max_wy = max( std::abs( E2Ddata.node[i].gradw(ivar,iy) - two )/two, error_max_wy );
    }
 
    cout << " Max relative error in wx =  " << error_max_wx << "\n";
@@ -1842,7 +1842,7 @@ void EulerSolver2D::Solver::check_lsq_coeff_nc(EulerSolver2D::MainData2D& E2Ddat
    for (size_t i = 0; i < E2Ddata.nnodes; i++) {
       x = E2Ddata.node[i].x;
       y = E2Ddata.node[i].y;
-      (*E2Ddata.node[i].w)(ivar) = a0 + a1*x + a2*y + a3*x*x + a4*x*y + a5*y*y;
+      E2Ddata.node[i].w(ivar) = a0 + a1*x + a2*y + a3*x*x + a4*x*y + a5*y*y;
    }
 
 //  (2). Compute the gradient by linear LSQ
@@ -1864,9 +1864,9 @@ void EulerSolver2D::Solver::check_lsq_coeff_nc(EulerSolver2D::MainData2D& E2Ddat
       x = E2Ddata.node[i].x;
       y = E2Ddata.node[i].y;
 
-      if ( std::abs( (*E2Ddata.node[i].gradw)(ivar,ix) - 
+      if ( std::abs( E2Ddata.node[i].gradw(ivar,ix) - 
             (a1+2.0*a3*x+a4*y) )/(a1+2.0*a3*x+a4*y) > error_max_wx )  {
-         wx  = (*E2Ddata.node[i].gradw)(ivar,ix);
+         wx  = E2Ddata.node[i].gradw(ivar,ix);
          wxe = a1 + 2.0*a3*x + a4*y;
          error_max_wx = std::abs( wx - wxe )/wxe;
          x_max_wx = x;
@@ -1874,9 +1874,9 @@ void EulerSolver2D::Solver::check_lsq_coeff_nc(EulerSolver2D::MainData2D& E2Ddat
          intmax_x = i;
       }
 
-      if ( std::abs( (*E2Ddata.node[i].gradw)(ivar,iy) - 
+      if ( std::abs( E2Ddata.node[i].gradw(ivar,iy) - 
             (a2+2.0*a5*y+a4*x) )/(a2+2.0*a5*y+a4*x) > error_max_wy )  {
-         wy  = (*E2Ddata.node[i].gradw)(ivar,iy);
+         wy  = E2Ddata.node[i].gradw(ivar,iy);
          wye = a2 + 2.0*a5*y + a4*x;
          error_max_wy = std::abs( wy - wye )/wye;
          x_max_wy = x;
@@ -1949,10 +1949,10 @@ void EulerSolver2D::Solver::compute_gradient_nc(
       for (size_t i = 0; i < E2Ddata.nnodes; i++) {
          //nghbr0 : do k = 1, node[i].nnghbrs;
          for (size_t k = 0; k < E2Ddata.node[i].nnghbrs; k++) {
-            in      = (*E2Ddata.node[i].nghbr)(k);
-            (*E2Ddata.node[i].dx)(k)      = E2Ddata.node[in].x       - E2Ddata.node[i].x;
-            (*E2Ddata.node[i].dy)(k)      = E2Ddata.node[in].y       - E2Ddata.node[i].y;
-            (*E2Ddata.node[i].dw)(ivar,k) = (*E2Ddata.node[in].w)(ivar) - (*E2Ddata.node[i].w)(ivar);
+            in      = E2Ddata.node[i].nghbr(k);
+            E2Ddata.node[i].dx(k)      = E2Ddata.node[in].x       - E2Ddata.node[i].x;
+            E2Ddata.node[i].dy(k)      = E2Ddata.node[in].y       - E2Ddata.node[i].y;
+            E2Ddata.node[i].dw(ivar,k) = E2Ddata.node[in].w(ivar) - E2Ddata.node[i].w(ivar);
          } //end loop nghbr0 nnghbrs
       }//end loop nnodes
 
@@ -2037,27 +2037,27 @@ void EulerSolver2D::Solver::lsq_gradients_nc(
 
    // loop in = 1, E2Ddata.node[inode].nnghbrs
    for (size_t in = 0; in < E2Ddata.node[inode].nnghbrs; in ++) {
-      inghbr = (*E2Ddata.node[inode].nghbr)(in);
+      inghbr = E2Ddata.node[inode].nghbr(in);
 
-      da = (*E2Ddata.node[inghbr].w)(ivar) - (*E2Ddata.node[inode].w)(ivar);
+      da = E2Ddata.node[inghbr].w(ivar) - E2Ddata.node[inode].w(ivar);
 
-      ax = ax + (*E2Ddata.node[inode].lsq2x2_cx)(in)*da;
-      ay = ay + (*E2Ddata.node[inode].lsq2x2_cy)(in)*da;
+      ax = ax + E2Ddata.node[inode].lsq2x2_cx(in)*da;
+      ay = ay + E2Ddata.node[inode].lsq2x2_cy(in)*da;
       
       // if (inode<E2Ddata.maxit-0) {
       //    cout << " ax = " << ax << endl;
       //    cout << " ay = " << ay << endl;
       // }
 
-      // cout << " (*E2Ddata.node[inode].lsq2x2_cx)(in) = "
-      //          << (*E2Ddata.node[inode].lsq2x2_cx)(in) << endl;
-      // cout << " (*E2Ddata.node[inode].lsq2x2_cy)(in) = "
-      //          << (*E2Ddata.node[inode].lsq2x2_cy)(in) << endl;
+      // cout << " E2Ddata.node[inode].lsq2x2_cx(in) = "
+      //          << E2Ddata.node[inode].lsq2x2_cx(in) << endl;
+      // cout << " E2Ddata.node[inode].lsq2x2_cy(in) = "
+      //          << E2Ddata.node[inode].lsq2x2_cy(in) << endl;
 
    }
 
-   (*E2Ddata.node[inode].gradw)(ivar,ix) = ax;  //<-- du(ivar)/dx
-   (*E2Ddata.node[inode].gradw)(ivar,iy) = ay;  //<-- du(ivar)/dy
+   E2Ddata.node[inode].gradw(ivar,ix) = ax;  //<-- du(ivar)/dx
+   E2Ddata.node[inode].gradw(ivar,iy) = ay;  //<-- du(ivar)/dy
    
    // if (inode >= E2Ddata.nnodes-1) {
    //    std::cout << "ix = " << ix << "\n";
@@ -2103,26 +2103,26 @@ void EulerSolver2D::Solver::lsq_gradients2_nc(
    //nghbr : loop node[inode].nnghbrs
    for (size_t k = 0; k < E2Ddata.node[inode].nnghbrs; k++) {
       //in = node[inode].nghbr(k)
-      in = (*E2Ddata.node[inode].nghbr)(k);
+      in = E2Ddata.node[inode].nghbr(k);
 
       //nghbr_nghbr : do ell = 1, node[in].nnghbrs
       for (size_t ell = 0; ell < E2Ddata.node[in].nnghbrs; ell++ ) {
 
-         da = (*E2Ddata.node[in].w)(ivar) - (*E2Ddata.node[inode].w)(ivar) +\
-                                          (*E2Ddata.node[in].dw)(ivar,ell);
+         da = E2Ddata.node[in].w(ivar) - E2Ddata.node[inode].w(ivar) +\
+                                          E2Ddata.node[in].dw(ivar,ell);
 
-         if ( (*E2Ddata.node[in].nghbr)(ell) == inode ) {
-            da = (*E2Ddata.node[in].w)(ivar) - (*E2Ddata.node[inode].w)(ivar);
+         if ( E2Ddata.node[in].nghbr(ell) == inode ) {
+            da = E2Ddata.node[in].w(ivar) - E2Ddata.node[inode].w(ivar);
          }
 
          ii = ii + 1;
 
-         ax = ax + (*E2Ddata.node[inode].lsq5x5_cx)(ii) * da;
-         ay = ay + (*E2Ddata.node[inode].lsq5x5_cy)(ii) * da;
+         ax = ax + E2Ddata.node[inode].lsq5x5_cx(ii) * da;
+         ay = ay + E2Ddata.node[inode].lsq5x5_cy(ii) * da;
 
          // if (inode<E2Ddata.maxit-1) {
-         //    cout << "(*E2Ddata.node[inode].lsq5x5_cx)(ii) = " << (*E2Ddata.node[inode].lsq5x5_cx)(ii) << endl;
-         //    cout << "(*E2Ddata.node[inode].lsq5x5_cy)(ii) = " << (*E2Ddata.node[inode].lsq5x5_cy)(ii) << endl;
+         //    cout << "E2Ddata.node[inode].lsq5x5_cx(ii) = " << E2Ddata.node[inode].lsq5x5_cx(ii) << endl;
+         //    cout << "E2Ddata.node[inode].lsq5x5_cy(ii) = " << E2Ddata.node[inode].lsq5x5_cy(ii) << endl;
          // }
          // if (inode<E2Ddata.maxit-0) {
          //    cout << " = " << ax << endl;
@@ -2133,8 +2133,8 @@ void EulerSolver2D::Solver::lsq_gradients2_nc(
 
    } // end loop nghbr
 
-   (*E2Ddata.node[inode].gradw)(ivar,ix) = ax;  //<-- dw(ivar)/dx;
-   (*E2Ddata.node[inode].gradw)(ivar,iy) = ay;  //<-- dw(ivar)/dy;
+   E2Ddata.node[inode].gradw(ivar,ix) = ax;  //<-- dw(ivar)/dx;
+   E2Ddata.node[inode].gradw(ivar,iy) = ay;  //<-- dw(ivar)/dy;
 
    // if (inode >= E2Ddata.nnodes-1) {
    //    std::cout << "ix = " << ix << "\n";
@@ -2185,7 +2185,7 @@ void EulerSolver2D::Solver::lsq01_2x2_coeff_nc(
 
 //  Loop over the neighbor nodes:  node[inode].nnghbrs
    for (size_t k = 0; k < E2Ddata.node[inode].nnghbrs; k++) {
-      inghbr = (*E2Ddata.node[inode].nghbr)(k);
+      inghbr = E2Ddata.node[inode].nghbr(k);
 
       if (inghbr == inode) {
          cout << "ERROR: nodes must differ//" << endl;
@@ -2227,7 +2227,7 @@ void EulerSolver2D::Solver::lsq01_2x2_coeff_nc(
 
    //nghbr : loop node[inode].nnghbrs
    for (size_t k = 0; k < E2Ddata.node[inode].nnghbrs; k++) {
-      inghbr = (*E2Ddata.node[inode].nghbr)(k);
+      inghbr = E2Ddata.node[inode].nghbr(k);
 
       dx = E2Ddata.node[inghbr].x - E2Ddata.node[inode].x;
       dy = E2Ddata.node[inghbr].y - E2Ddata.node[inode].y;
@@ -2235,11 +2235,11 @@ void EulerSolver2D::Solver::lsq01_2x2_coeff_nc(
       w2dvar = lsq_weight(E2Ddata, dx, dy);
       w2dvar = w2dvar * w2dvar;
 
-      (*E2Ddata.node[inode].lsq2x2_cx)(k)  = \
+      E2Ddata.node[inode].lsq2x2_cx(k)  = \
                                    local_lsq_inverse(ix,0)*w2dvar*dx \
                                  + local_lsq_inverse(ix,1)*w2dvar*dy;
 
-      (*E2Ddata.node[inode].lsq2x2_cy)(k)  = \
+      E2Ddata.node[inode].lsq2x2_cy(k)  = \
                                    local_lsq_inverse(iy,0)*w2dvar*dx \
                                  + local_lsq_inverse(iy,1)*w2dvar*dy;
 
@@ -2300,14 +2300,14 @@ void EulerSolver2D::Solver::lsq02_5x5_coeff2_nc(
    //    nghbr : loop node[i].nnghbrs
    for (size_t i = 0; i < E2Ddata.nnodes; i++) {
       for (size_t k = 0; k < E2Ddata.node[i].nnghbrs; k++) {
-         in      = (*E2Ddata.node[i].nghbr)(k);
+         in      = E2Ddata.node[i].nghbr(k);
          // if (in >= E2Ddata.node[i].nnghbrs) {
          //    cout << "ERROR: in >= nnghbrs " << in << " " << E2Ddata.node[i].nnghbrs << endl;
          //    std::exit(0);
          // }
          //cout << " i = " << i << " k = " << k << endl;
-         (*E2Ddata.node[i].dx)(k)   = E2Ddata.node[in].x - E2Ddata.node[i].x;
-         (*E2Ddata.node[i].dy)(k)   = E2Ddata.node[in].y - E2Ddata.node[i].y;
+         E2Ddata.node[i].dx(k)   = E2Ddata.node[in].x - E2Ddata.node[i].x;
+         E2Ddata.node[i].dy(k)   = E2Ddata.node[in].y - E2Ddata.node[i].y;
 
 
       }//    end loop nghbr
@@ -2326,21 +2326,21 @@ void EulerSolver2D::Solver::lsq02_5x5_coeff2_nc(
       //nghbr2 loop k ,E2Ddata.node[i].nnghbrs
       for (size_t k = 0; k < E2Ddata.node[i].nnghbrs; k++) {
 
-         in = (*E2Ddata.node[i].nghbr)(k);
+         in = E2Ddata.node[i].nghbr(k);
 
          //nghbr_nghbr : do ell = 1, E2Ddata.node[in].nnghbrs
          for (size_t ell = 0; ell < E2Ddata.node[in].nnghbrs; ell++) {
 
-            dx = E2Ddata.node[in].x - E2Ddata.node[i].x + (*E2Ddata.node[in].dx)(ell);
-            dy = E2Ddata.node[in].y - E2Ddata.node[i].y + (*E2Ddata.node[in].dy)(ell);
+            dx = E2Ddata.node[in].x - E2Ddata.node[i].x + E2Ddata.node[in].dx(ell);
+            dy = E2Ddata.node[in].y - E2Ddata.node[i].y + E2Ddata.node[in].dy(ell);
 
-            if ( (*E2Ddata.node[in].nghbr)(ell) == i ) {
+            if ( E2Ddata.node[in].nghbr(ell) == i ) {
                
                dx = E2Ddata.node[in].x - E2Ddata.node[i].x;
                dy = E2Ddata.node[in].y - E2Ddata.node[i].y;
                if (i < E2Ddata.maxit-1 && ell < E2Ddata.maxit-1) {
                   cout << " --------------E2Ddata.node[in].nghbr)(ell) == i " << endl;
-                  cout << " (*E2Ddata.node[in].nghbr)(ell) = " << (*E2Ddata.node[in].nghbr)(ell) << " i = " << i << endl;
+                  cout << " E2Ddata.node[in].nghbr(ell) = " << E2Ddata.node[in].nghbr(ell) << " i = " << i << endl;
                   cout << " dx = " << dx << endl;
                   cout << " dy = " << dy << endl;
                   cout << "  "<< endl;
@@ -2493,15 +2493,15 @@ void EulerSolver2D::Solver::lsq02_5x5_coeff2_nc(
 
       //nghbr3 : do k = 1, E2Ddata.node[i].nnghbrs
       for (size_t k = 0; k < E2Ddata.node[i].nnghbrs; k++) {
-         in = (*E2Ddata.node[i].nghbr)(k);
+         in = E2Ddata.node[i].nghbr(k);
 
          //nghbr_nghbr2 : do ell = 1, E2Ddata.node[in].nnghbrs
          for (size_t ell = 0; ell < E2Ddata.node[in].nnghbrs; ell++) {
 
-            dx = E2Ddata.node[in].x - E2Ddata.node[i].x + (*E2Ddata.node[in].dx)(ell);
-            dy = E2Ddata.node[in].y - E2Ddata.node[i].y + (*E2Ddata.node[in].dy)(ell);
+            dx = E2Ddata.node[in].x - E2Ddata.node[i].x + E2Ddata.node[in].dx(ell);
+            dy = E2Ddata.node[in].y - E2Ddata.node[i].y + E2Ddata.node[in].dy(ell);
 
-            if ( (*E2Ddata.node[in].nghbr)(ell) == i )  {
+            if ( E2Ddata.node[in].nghbr(ell) == i )  {
                dx = E2Ddata.node[in].x - E2Ddata.node[i].x;
                dy = E2Ddata.node[in].y - E2Ddata.node[i].y;
             }
@@ -2515,13 +2515,13 @@ void EulerSolver2D::Solver::lsq02_5x5_coeff2_nc(
 
  //  Multiply the inverse LSQ matrix to get the coefficients: cx(:) and cy(:):
 
-            (*E2Ddata.node[i].lsq5x5_cx)(ii)  =   ainv(ix,0)*w2*dx  \
+            E2Ddata.node[i].lsq5x5_cx(ii)  =   ainv(ix,0)*w2*dx  \
                                                 + ainv(ix,1)*w2*dy             \
                                                 + ainv(ix,2)*w2*dx*dx * half   \
                                                 + ainv(ix,3)*w2*dx*dy          \
                                                 + ainv(ix,4)*w2*dy*dy * half;
 
-            (*E2Ddata.node[i].lsq5x5_cy)(ii)  =   ainv(iy,0)*w2*dx  \
+            E2Ddata.node[i].lsq5x5_cy(ii)  =   ainv(iy,0)*w2*dx  \
                                                 + ainv(iy,1)*w2*dy             \
                                                 + ainv(iy,2)*w2*dx*dx * half   \
                                                 + ainv(iy,3)*w2*dx*dy          \

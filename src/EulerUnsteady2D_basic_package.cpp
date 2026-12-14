@@ -292,11 +292,11 @@ void EulerSolver2D::MainData2D::read_grid(std::string datafile_grid_in,
       //std::cout << i <<"\n";
       iss >> node[i].x >> node[i].y ;
       // could declare here:
-      // node[i].u     = new Array2D<real>(nq,1);
-      // node[i].du    = new Array2D<real>(nq,1);
-      // node[i].w     = new Array2D<real>(nq,1);
-      // node[i].gradw = new Array2D<real>(nq,2); //<- 2: x and y components.
-      // node[i].res   = new Array2D<real>(nq,1);
+      // node[i].u     = Array2D<real>(nq,1);
+      // node[i].du    = Array2D<real>(nq,1);
+      // node[i].w     = Array2D<real>(nq,1);
+      // node[i].gradw = Array2D<real>(nq,2); //<- 2: x and y components.
+      // node[i].res   = Array2D<real>(nq,1);
 
       //node[i].nelms = 0;
       //if (i< 200) std::cout  << i << "  " << node[i].x << " " << node[i].y << std::endl;
@@ -324,7 +324,7 @@ void EulerSolver2D::MainData2D::read_grid(std::string datafile_grid_in,
          std::getline(infile, line);
          std::istringstream in(line);
          elm[i].nvtx = 3;
-         elm[i].vtx = new Array2D<int>(3,1);
+         elm[i].vtx = Array2D<int>(3,1);
 
          //std::string type;
          //in >> type;                  //and read the first whitespace-separated token
@@ -334,22 +334,22 @@ void EulerSolver2D::MainData2D::read_grid(std::string datafile_grid_in,
          in >> x >> y >> z;       //now read the whitespace-separated ints
          // TLM note:  Fix indices for 0 indexed code//
          // TLM note:  for working with fortran generated grids
-         (*elm[i].vtx)(0) = x-1;
-         (*elm[i].vtx)(1) = y-1;
-         (*elm[i].vtx)(2) = z-1;
+         elm[i].vtx(0) = x-1;
+         elm[i].vtx(1) = y-1;
+         elm[i].vtx(2) = z-1;
          
          // // TLM note:  or work with 0 indexed grids
-         // (*elm[i].vtx)(0) = x;
-         // (*elm[i].vtx)(1) = y;
-         // (*elm[i].vtx)(2) = z;
-         //cout << (*elm[i].vtx).ncols << endl;
+         // elm[i].vtx(0) = x;
+         // elm[i].vtx(1) = y;
+         // elm[i].vtx(2) = z;
+         //cout << elm[i].vtx.ncols << endl;
          
-         // if (i<20) cout << "\nInput = " << (*elm[i].vtx)(0) <<
-         //                                 "  " << (*elm[i].vtx)(1) << 
-         //                                 "  " << (*elm[i].vtx)(2) ;
-         // if (i>ntria-20) cout << "\nInput = " << (*elm[i].vtx)(0) <<
-         //                                 "  " << (*elm[i].vtx)(1) << 
-         //                                 "  " << (*elm[i].vtx)(2) ;
+         // if (i<20) cout << "\nInput = " << elm[i].vtx(0) <<
+         //                                 "  " << elm[i].vtx(1) << 
+         //                                 "  " << elm[i].vtx(2) ;
+         // if (i>ntria-20) cout << "\nInput = " << elm[i].vtx(0) <<
+         //                                 "  " << elm[i].vtx(1) << 
+         //                                 "  " << elm[i].vtx(2) ;
                
       }
    }
@@ -370,17 +370,17 @@ void EulerSolver2D::MainData2D::read_grid(std::string datafile_grid_in,
          std::getline(infile, line);
          std::istringstream in(line);
          elm[ntria+i].nvtx = 4;
-         elm[ntria+i].vtx = new Array2D<int>(4,1);
+         elm[ntria+i].vtx = Array2D<int>(4,1);
 
          int x1,x2,x3,x4;
          in >> x1 >> x2 >> x3 >> x4;       //now read the whitespace-separated ...ints
          
          // TLM note:  Fix indices for 0 indexed code//
          // TLM note:  for working with fortran generated grids
-         (*elm[ntria+i].vtx)(0) = x1-1;
-         (*elm[ntria+i].vtx)(1) = x2-1;
-         (*elm[ntria+i].vtx)(2) = x3-1;
-         (*elm[ntria+i].vtx)(3) = x4-1;
+         elm[ntria+i].vtx(0) = x1-1;
+         elm[ntria+i].vtx(1) = x2-1;
+         elm[ntria+i].vtx(2) = x3-1;
+         elm[ntria+i].vtx(3) = x4-1;
          
          // // TLM note:   or use 0 indexed grid...
          // (*elm[ntria+i-1].vtx)(0) = x1;
@@ -388,8 +388,8 @@ void EulerSolver2D::MainData2D::read_grid(std::string datafile_grid_in,
          // (*elm[ntria+i-1].vtx)(2) = x3;
          // (*elm[ntria+i-1].vtx)(3) = x4;
          // if (i<20) cout << "\nx, y, z = " << x1 <<"  " << x2 << "  " << x3 << x4;
-         // if (i<20) cout << "\nelm x, elm y, elm z = " << (*elm[i].vtx)(0,0) <<"  " << (*elm[i].vtx)(1,0) << "  " << (*elm[i].vtx)(2,0)<< "  " << (*elm[i].vtx)(3,0);
-         // if (i<20) cout << "\nelm x, elm y, elm z = " << (*elm[i].vtx)(0) <<"  " << (*elm[i].vtx)(1) << "  " << (*elm[i].vtx)(2) << "  " << (*elm[i].vtx)(3);
+         // if (i<20) cout << "\nelm x, elm y, elm z = " << elm[i].vtx(0,0) <<"  " << elm[i].vtx(1,0) << "  " << elm[i].vtx(2,0)<< "  " << elm[i].vtx(3,0);
+         // if (i<20) cout << "\nelm x, elm y, elm z = " << elm[i].vtx(0) <<"  " << elm[i].vtx(1) << "  " << elm[i].vtx(2) << "  " << elm[i].vtx(3);
       }
    }
    else{
@@ -422,7 +422,7 @@ void EulerSolver2D::MainData2D::read_grid(std::string datafile_grid_in,
       std::istringstream in(line);
       in >> bound[i].nbnodes;
       //cout << "Got in bnodes = " << bound[i].nbnodes << endl;
-      bound[i].bnode = new Array2D<int>(bound[i].nbnodes , 1);
+      bound[i].bnode = Array2D<int>(bound[i].nbnodes , 1);
    }
 
    // // READ: Read boundary nodes
@@ -434,21 +434,21 @@ void EulerSolver2D::MainData2D::read_grid(std::string datafile_grid_in,
          std::istringstream in(line);
          int init;
          in >> init;
-         //(*bound[i].bnode)[j][0] = init;
+         //bound[i].bnode[j][0] = init;
          //TLM bnode issue : we are reading in indices that 
          //  were starting from 1, but our code starts form 0//
-         (*bound[i].bnode)(j,0) = init-1;
+         bound[i].bnode(j,0) = init-1;
          
          
-         //cout << i << " " << j << " " << (*bound[i].bnode)(j,0)  << endl;
+         //cout << i << " " << j << " " << bound[i].bnode(j,0)  << endl;
 
          // if ( j>bound[i].nbnodes-21 ) {
-         //    cout << (*bound[i].bnode)(j,0) << endl;
+         //    cout << bound[i].bnode(j,0) << endl;
          // }
 
-         //cout << (*bound[i].bnode)(j,0) << "   " << init << endl;
+         //cout << bound[i].bnode(j,0) << "   " << init << endl;
          // testing array access:
-         //int some = (*bound[i].bnode)[j][0];
+         //int some = bound[i].bnode[j][0];
          //cout << "get some " << some << endl;
       }
    }
@@ -618,9 +618,9 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
 
    for ( int i = 0; i < nelms; ++i ) {
 
-      v1 = (*elm[i].vtx)(0,0);
-      v2 = (*elm[i].vtx)(1,0);
-      v3 = (*elm[i].vtx)(2,0);
+      v1 = elm[i].vtx(0,0);
+      v2 = elm[i].vtx(1,0);
+      v3 = elm[i].vtx(2,0);
 
       x1 = node[v1].x;
       x2 = node[v2].x;
@@ -668,7 +668,7 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
          //fixed  for 4th node 
 
          //   this is a quad. Get the 4th vertex.
-         v4 = (*elm[i].vtx)(3);
+         v4 = elm[i].vtx(3);
          //  Distribution of element number to the 4th node of the quadrilateral
          //append to list
          node[v4].nelms = node[v4].nelms + 1;//node[v3].nelms +1; was the bug!
@@ -755,9 +755,9 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
    for ( int i = 0; i < nelms; ++i ) {
       
 //TLM here 2/23/2020 6::11
-      v1 = (*elm[i].vtx)(0);
-      v2 = (*elm[i].vtx)(1);
-      v3 = (*elm[i].vtx)(2);
+      v1 = elm[i].vtx(0);
+      v2 = elm[i].vtx(1);
+      v3 = elm[i].vtx(2);
 
    //    tri_or_quadv : 
       if (elm[i].nvtx==3) {
@@ -767,7 +767,7 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
          node[v3].vol = node[v3].vol + third*elm[i].vol;
 
       } else if (elm[i].nvtx==4) {
-         v4 = (*elm[i].vtx)(3);
+         v4 = elm[i].vtx(3);
 
          x1 = node[v1].x;
          x2 = node[v2].x;
@@ -869,17 +869,17 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
       if (elm[i].nvtx==3) {
 
          elm[i].nnghbrs = 3;
-         elm[i].nghbr = new Array2D<int>(3,1);
+         elm[i].nghbr = Array2D<int>(3,1);
       }
    //  4 neighbors for quadrilateral
       else if (elm[i].nvtx==4) {
 
          elm[i].nnghbrs = 4;
-         elm[i].nghbr = new Array2D<int>(4,1);
+         elm[i].nghbr = Array2D<int>(4,1);
 
       }
 
-      (*elm[i].nghbr) = -1;
+      elm[i].nghbr = -1;
 
    }
    int nbrprint = 2;
@@ -902,9 +902,9 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
          //TLM warning:  fixed step out of bounds
          
          //cout << " nn0 \n";
-         if (k  < elm[i].nvtx-1) vL = (*elm[i].vtx)(k+1); //k+1 - 1.. nope, K goes from 0
-         if (k == elm[i].nvtx-1) vL = (*elm[i].vtx)(0); //1-1
-         vR = (*elm[i].vtx)(k);
+         if (k  < elm[i].nvtx-1) vL = elm[i].vtx(k+1); //k+1 - 1.. nope, K goes from 0
+         if (k == elm[i].nvtx-1) vL = elm[i].vtx(0); //1-1
+         vR = elm[i].vtx(k);
 
          //   Loop over the surrounding elements of the node vR,
          //   and find the element neighbor from them.
@@ -924,15 +924,15 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
             for (size_t ii = 0; ii < elm[jelm].nvtx; ii++) {
                
          //cout << " nn2.1 \n";
-               v1 = (*elm[jelm].vtx)(ii);
+               v1 = elm[jelm].vtx(ii);
                //cout << ii << endl;
                if (ii  > 0) { 
          //cout << " nn2.1 \n";
-                  v2 = (*elm[jelm].vtx)(ii-1); 
+                  v2 = elm[jelm].vtx(ii-1); 
                }
                if (ii == 0) { 
          //cout << " nn2.2 \n";
-                  v2 = (*elm[jelm].vtx)(elm[jelm].nvtx-1); 
+                  v2 = elm[jelm].vtx(elm[jelm].nvtx-1); 
                } //TLM fix: array bounds overrun fixed here
          //cout << " nn3 \n";
                
@@ -974,18 +974,18 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
       // i.e. if n > 2, then c = 3; so subtract 3 (i.e. nvtx) to get back to zero
       if (found) {
          //cout << " elemi 2 \n";
-         (*elm[   i].nghbr)(in) = jelm;
-         (*elm[jelm].nghbr)(im) = i;
+         elm[   i].nghbr(in) = jelm;
+         elm[jelm].nghbr(im) = i;
       }
       else {
          //cout << " elemi 3 \n";
-         (*elm[   i].nghbr)(in) = -1; //boundary
+         elm[   i].nghbr(in) = -1; //boundary
       }
 
 
       // if (i < nbrprint) {
       //    cout << " elm nghbrs...\n";
-      //    print((*elm[   i].nghbr));
+      //    print(elm[   i].nghbr);
       //    cout << " ------------------\n";
       // }
 
@@ -1021,43 +1021,43 @@ cout << "DONE constructing the element-neighbor data " << endl;
    //   elements0 : do i = 1, nelms
    for (size_t i = 0; i < nelms; i++) {
 
-      v1 = (*elm[i].vtx)(0);
-      v2 = (*elm[i].vtx)(1);
-      v3 = (*elm[i].vtx)(2);
+      v1 = elm[i].vtx(0);
+      v2 = elm[i].vtx(1);
+      v3 = elm[i].vtx(2);
 
 //    tri_quad0 : if (elm[i].nvtx==3) then
       if (elm[i].nvtx==3) {
 
-         if ( (*elm[i].nghbr)(2) > i  or (*elm[i].nghbr)(2) == -1 ) {
+         if ( elm[i].nghbr(2) > i  or elm[i].nghbr(2) == -1 ) {
             nedges = nedges + 1;
          }
 
-         if ( (*elm[i].nghbr)(0) > i or (*elm[i].nghbr)(0) == -1 ) {
+         if ( elm[i].nghbr(0) > i or elm[i].nghbr(0) == -1 ) {
             nedges = nedges + 1;
          }
 
-         if ( (*elm[i].nghbr)(1) > i or (*elm[i].nghbr)(1) == -1 ) {
+         if ( elm[i].nghbr(1) > i or elm[i].nghbr(1) == -1 ) {
             nedges = nedges + 1;
          }
       }
       
       else if (elm[i].nvtx==4) {
 
-      v4 = (*elm[i].vtx)(3);
+      v4 = elm[i].vtx(3);
 
-      if ( (*elm[i].nghbr)(2) > i or (*elm[i].nghbr)(2) == -1 ) {
+      if ( elm[i].nghbr(2) > i or elm[i].nghbr(2) == -1 ) {
          nedges = nedges + 1;
       }
 
-      if ( (*elm[i].nghbr)(3) > i or (*elm[i].nghbr)(3) == -1 ) {
+      if ( elm[i].nghbr(3) > i or elm[i].nghbr(3) == -1 ) {
          nedges = nedges + 1;
       }
 
-      if ( (*elm[i].nghbr)(0) > i or (*elm[i].nghbr)(0) == -1 ) {
+      if ( elm[i].nghbr(0) > i or elm[i].nghbr(0) == -1 ) {
          nedges = nedges + 1;
       }
 
-      if ( (*elm[i].nghbr)(1) > i or (*elm[i].nghbr)(1) == -1 ) {
+      if ( elm[i].nghbr(1) > i or elm[i].nghbr(1) == -1 ) {
        nedges = nedges + 1;
       }
 
@@ -1081,9 +1081,9 @@ cout << "DONE constructing the element-neighbor data " << endl;
    //elements3 : do i = 1, nelms
    for (size_t i = 0; i < nelms; i++) {
 
-      v1 = (*elm[i].vtx)(0);
-      v2 = (*elm[i].vtx)(1);
-      v3 = (*elm[i].vtx)(2);
+      v1 = elm[i].vtx(0);
+      v2 = elm[i].vtx(1);
+      v3 = elm[i].vtx(2);
 
    
    // Triangular element
@@ -1094,39 +1094,39 @@ cout << "DONE constructing the element-neighbor data " << endl;
          //    cout << "printing edge vars to be set \n";
          //    cout << "v1 = " << v1 << "\n";
          //    cout << "v2 = " << v2 << "\n";
-         //    cout << "(*elm[i].nghbr)(0) = " << (*elm[i].nghbr)(0) << "\n";
-         //    cout << "(*elm[i].nghbr)(1) = " << (*elm[i].nghbr)(1) << "\n";
-         //    cout << "(*elm[i].nghbr)(2) = " << (*elm[i].nghbr)(2) << "\n";
+         //    cout << "elm[i].nghbr(0) = " << elm[i].nghbr(0) << "\n";
+         //    cout << "elm[i].nghbr(1) = " << elm[i].nghbr(1) << "\n";
+         //    cout << "elm[i].nghbr(2) = " << elm[i].nghbr(2) << "\n";
          // }
 
-         if ( (*elm[i].nghbr)(2) > i  or (*elm[i].nghbr)(2)==-1 ) {
+         if ( elm[i].nghbr(2) > i  or elm[i].nghbr(2)==-1 ) {
 
             // if (i<maxprint) cout << "set edge 1\n";
             nedges = nedges + 1;
             edge[nedges].n1 = v1;
             edge[nedges].n2 = v2;
             edge[nedges].e1 = i;
-            edge[nedges].e2 = (*elm[i].nghbr)(2);
+            edge[nedges].e2 = elm[i].nghbr(2);
             // assert(v1 //= v2 && "v1 should not be equal to v2 -1");
          }
 
-         if ( (*elm[i].nghbr)(0) > i or (*elm[i].nghbr)(0)==-1 ) {
+         if ( elm[i].nghbr(0) > i or elm[i].nghbr(0)==-1 ) {
             // if (i<maxprint) cout << "set edge 2\n";
             nedges = nedges + 1;
             edge[nedges].n1 = v2;
             edge[nedges].n2 = v3;
             edge[nedges].e1 = i;
-            edge[nedges].e2 = (*elm[i].nghbr)(0);
+            edge[nedges].e2 = elm[i].nghbr(0);
             // assert(v1 //= v2 && "v1 should not be equal to v2 -2" );
          }
 
-         if ( (*elm[i].nghbr)(1) > i or (*elm[i].nghbr)(1)==-1 ) {
+         if ( elm[i].nghbr(1) > i or elm[i].nghbr(1)==-1 ) {
             // if (i<maxprint) cout << "set edge 3\n";
             nedges = nedges + 1;
             edge[nedges].n1 = v3;
             edge[nedges].n2 = v1;
             edge[nedges].e1 = i;
-            edge[nedges].e2 = (*elm[i].nghbr)(1);
+            edge[nedges].e2 = elm[i].nghbr(1);
             // assert(v1 //= v2 && "v1 should not be equal to v2 -3");
          }
 
@@ -1138,41 +1138,41 @@ cout << "DONE constructing the element-neighbor data " << endl;
    //  Quadrilateral element
       else if (elm[i].nvtx==4) {
 
-         v4 = (*elm[i].vtx)(3);
+         v4 = elm[i].vtx(3);
 
-         if ( (*elm[i].nghbr)(2) > i or (*elm[i].nghbr)(2) == -1 ) {
+         if ( elm[i].nghbr(2) > i or elm[i].nghbr(2) == -1 ) {
             nedges = nedges + 1;
             edge[nedges].n1 = v1;
             edge[nedges].n2 = v2;
             edge[nedges].e1 = i;
-            edge[nedges].e2 = (*elm[i].nghbr)(2);
+            edge[nedges].e2 = elm[i].nghbr(2);
             // assert(v1 //= v2 && "v1 should not be equal to v2 -q1");
          }
 
-         if ( (*elm[i].nghbr)(3) > i or (*elm[i].nghbr)(3) == -1 ) {
+         if ( elm[i].nghbr(3) > i or elm[i].nghbr(3) == -1 ) {
             nedges = nedges + 1;
             edge[nedges].n1 = v2;
             edge[nedges].n2 = v3;
             edge[nedges].e1 = i;
-            edge[nedges].e2 = (*elm[i].nghbr)(3);
+            edge[nedges].e2 = elm[i].nghbr(3);
             // assert(v1 //= v2 && "v1 should not be equal to v2 -q2");
          }
 
-         if ( (*elm[i].nghbr)(0) > i or (*elm[i].nghbr)(0) == -1 ) {
+         if ( elm[i].nghbr(0) > i or elm[i].nghbr(0) == -1 ) {
             nedges = nedges + 1;
             edge[nedges].n1 = v3;
             edge[nedges].n2 = v4;
             edge[nedges].e1 = i;
-            edge[nedges].e2 = (*elm[i].nghbr)(0);
+            edge[nedges].e2 = elm[i].nghbr(0);
             // assert(v1 //= v2 && "v1 should not be equal to v2 -q3");
          }
 
-         if ( (*elm[i].nghbr)(1) > i or (*elm[i].nghbr)(1) == -1 ) {
+         if ( elm[i].nghbr(1) > i or elm[i].nghbr(1) == -1 ) {
             nedges = nedges + 1;
             edge[nedges].n1 = v4;
             edge[nedges].n2 = v1;
             edge[nedges].e1 = i;
-            edge[nedges].e2 = (*elm[i].nghbr)(1);
+            edge[nedges].e2 = elm[i].nghbr(1);
             // assert(v1 //= v2 && "v1 should not be equal to v2 -q4");
          }
 
@@ -1298,8 +1298,8 @@ cout << "DONE constructing the element-neighbor data " << endl;
    for (size_t i = 0; i < nedges; i++) {
       n1 = edge[i].n1;
       n2 = edge[i].n2;
-      //node[n1].nghbr = new Array2D<int>(1, 1);
-      //node[n2].nghbr = new Array2D<int>(1, 1);
+      //node[n1].nghbr = Array2D<int>(1, 1);
+      //node[n2].nghbr = Array2D<int>(1, 1);
    }
 
 // Loop over edges and distribute the node numbers:
@@ -1314,35 +1314,33 @@ cout << "DONE constructing the element-neighbor data " << endl;
       // (1) Add n1 to the neighbor list of n2
       node[n1].nnghbrs = node[n1].nnghbrs + 1;
       if (node[n1].nnghbrs == 1) {
-         node[n1].nghbr = new Array2D<int>(1, 1);
+         node[n1].nghbr = Array2D<int>(1, 1);
       }
       else{
          // Grow the list by one: copy into a bigger array, free the old one.
-         Array2D<int>* grown = new Array2D<int>(node[n1].nnghbrs, 1);
+         Array2D<int> grown(node[n1].nnghbrs, 1);
          for (int ra = 0; ra < node[n1].nnghbrs - 1; ra++) {
-            (*grown)(ra) = (*node[n1].nghbr)(ra); // note: The pointers go away in the next commit (pointer members to values).
+            grown(ra) = node[n1].nghbr(ra);
          }
-         delete node[n1].nghbr;
-         node[n1].nghbr = grown;
+         node[n1].nghbr = std::move(grown);
       }
-      (*node[n1].nghbr)( node[n1].nnghbrs - 1 ) = n2; // more fence post trickery
+      node[n1].nghbr( node[n1].nnghbrs - 1 ) = n2; // more fence post trickery
 
 
       // (2) Add n2 to the neighbor list of n1
       node[n2].nnghbrs = node[n2].nnghbrs + 1;
       if (node[n2].nnghbrs == 1) {
-         node[n2].nghbr = new Array2D<int>(1, 1);
+         node[n2].nghbr = Array2D<int>(1, 1);
       }      
       else{
          // Grow the list by one: copy into a bigger array, free the old one.
-         Array2D<int>* grown = new Array2D<int>(node[n2].nnghbrs, 1);
+         Array2D<int> grown(node[n2].nnghbrs, 1);
          for (int ra = 0; ra < node[n2].nnghbrs - 1; ra++) {
-            (*grown)(ra) = (*node[n2].nghbr)(ra);
+            grown(ra) = node[n2].nghbr(ra);
          }
-         delete node[n2].nghbr;
-         node[n2].nghbr = grown;
+         node[n2].nghbr = std::move(grown);
       }
-      (*node[n2].nghbr)( node[n2].nnghbrs - 1 ) = n1;
+      node[n2].nghbr( node[n2].nnghbrs - 1 ) = n1;
 
 
    } //end do edges4
@@ -1368,14 +1366,14 @@ cout << "DONE constructing the element-neighbor data " << endl;
 // Allocate and initialize the normal vector arrays
    for (size_t i = 0; i < nbound; i++) {
 
-      bound[i].bnx = new Array2D<real>( bound[i].nbnodes, 1 );
-      bound[i].bny = new Array2D<real>( bound[i].nbnodes, 1 );
-      bound[i].bn  = new Array2D<real>( bound[i].nbnodes, 1 );
+      bound[i].bnx = Array2D<real>( bound[i].nbnodes, 1 );
+      bound[i].bny = Array2D<real>( bound[i].nbnodes, 1 );
+      bound[i].bn  = Array2D<real>( bound[i].nbnodes, 1 );
 
       for (size_t j = 0; j < bound[i].nbnodes; j++) {
-         (*bound[i].bnx)(j) = zero;
-         (*bound[i].bny)(j) = zero;
-         (*bound[i].bn)( j) = zero;
+         bound[i].bnx(j) = zero;
+         bound[i].bny(j) = zero;
+         bound[i].bn( j) = zero;
       }
 
    }
@@ -1392,20 +1390,20 @@ cout << "DONE constructing the element-neighbor data " << endl;
       for (size_t j = 0; j < bound[i].nbnodes-1; j++) {
 
          // quick expansion for understanding:
-         // int num = (*bound[i].bnode)(j);
+         // int num = bound[i].bnode(j);
          // x1 = node[num].x;
-         x1 = node[ (*bound[i].bnode)(j) ].x;
-         y1 = node[ (*bound[i].bnode)(j) ].y;
+         x1 = node[ bound[i].bnode(j) ].x;
+         y1 = node[ bound[i].bnode(j) ].y;
 
-         x2 = node[ (*bound[i].bnode)(j+1) ].x;
-         y2 = node[ (*bound[i].bnode)(j+1) ].y;
+         x2 = node[ bound[i].bnode(j+1) ].x;
+         y2 = node[ bound[i].bnode(j+1) ].y;
 
       //   Normal vector pointing into the domain at this point.
-         (*bound[i].bnx)(j) = (*bound[i].bnx)(j) + half*( -(y2-y1) );
-         (*bound[i].bny)(j) = (*bound[i].bny)(j) + half*(   x2-x1  );
+         bound[i].bnx(j) = bound[i].bnx(j) + half*( -(y2-y1) );
+         bound[i].bny(j) = bound[i].bny(j) + half*(   x2-x1  );
 
-         (*bound[i].bnx)(j+1) = (*bound[i].bnx)(j+1) + half*( -(y2-y1) );
-         (*bound[i].bny)(j+1) = (*bound[i].bny)(j+1) + half*(   x2-x1  );
+         bound[i].bnx(j+1) = bound[i].bnx(j+1) + half*( -(y2-y1) );
+         bound[i].bny(j+1) = bound[i].bny(j+1) + half*(   x2-x1  );
 
       }
    }
@@ -1414,11 +1412,11 @@ cout << "DONE constructing the element-neighbor data " << endl;
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbnodes; j++) {
 
-         (*bound[i].bn)(j)  = std::sqrt( (*bound[i].bnx)(j) * (*bound[i].bnx)(j) + \
-                                     (*bound[i].bny)(j) * (*bound[i].bny)(j) );
+         bound[i].bn(j)  = std::sqrt( bound[i].bnx(j) * bound[i].bnx(j) + \
+                                     bound[i].bny(j) * bound[i].bny(j) );
          //   Minus sign for outward pointing normal
-         (*bound[i].bnx)(j) =  - (*bound[i].bnx)(j) / (*bound[i].bn)(j);
-         (*bound[i].bny)(j) =  - (*bound[i].bny)(j) / (*bound[i].bn)(j);
+         bound[i].bnx(j) =  - bound[i].bnx(j) / bound[i].bn(j);
+         bound[i].bny(j) =  - bound[i].bny(j) / bound[i].bn(j);
 
       }
    }
@@ -1439,19 +1437,19 @@ cout << "DONE constructing the element-neighbor data " << endl;
       for (size_t j = 0; j < bound[i].nbnodes; j++) {
 
          if (j==0) {
-            v1 = (*bound[i].bnode)[j  ][0];
-            v2 = (*bound[i].bnode)[j+1][0];
-            v3 = (*bound[i].bnode)[j+2][0];
+            v1 = bound[i].bnode[j  ][0];
+            v2 = bound[i].bnode[j+1][0];
+            v3 = bound[i].bnode[j+2][0];
          }
          else if (j==bound[i].nbnodes-1) {
-            v1 = (*bound[i].bnode)[j-2][0];
-            v2 = (*bound[i].bnode)[j-1][0];
-            v3 = (*bound[i].bnode)[j  ][0];
+            v1 = bound[i].bnode[j-2][0];
+            v2 = bound[i].bnode[j-1][0];
+            v3 = bound[i].bnode[j  ][0];
          }
          else {
-            v1 = (*bound[i].bnode)[j-1][0];
-            v2 = (*bound[i].bnode)[j  ][0];
-            v3 = (*bound[i].bnode)[j+1][0];
+            v1 = bound[i].bnode[j-1][0];
+            v2 = bound[i].bnode[j  ][0];
+            v3 = bound[i].bnode[j+1][0];
          }
 
          x1 = node[v1].x;
@@ -1467,11 +1465,11 @@ cout << "DONE constructing the element-neighbor data " << endl;
 
 //    Skip the last one if the boundary segment is a closed boundary 
 //    in which case the last node is the same as the first one.
-      //if (j==bound[i].nbnodes and (*bound[i].bnode)(j)==(*bound[i].bnode)(0) ) {
-      if (j==bound[i].nbnodes-1 and (*bound[i].bnode)[j][0]==(*bound[i].bnode)[0][0] ) { //TLM TODO FIX? better?
-         (*bound[i].bn)(j)  = (*bound[i].bn)(0);
-         (*bound[i].bnx)(j) = (*bound[i].bnx)(0);
-         (*bound[i].bny)(j) = (*bound[i].bny)(0);
+      //if (j==bound[i].nbnodes and bound[i].bnode(j)==bound[i].bnode(0) ) {
+      if (j==bound[i].nbnodes-1 and bound[i].bnode[j][0]==bound[i].bnode[0][0] ) { //TLM TODO FIX? better?
+         bound[i].bn(j)  = bound[i].bn(0);
+         bound[i].bnx(j) = bound[i].bnx(0);
+         bound[i].bny(j) = bound[i].bny(0);
          continue; // cycle
       }
 
@@ -1481,8 +1479,8 @@ cout << "DONE constructing the element-neighbor data " << endl;
       dy = dsR*y1/(dsL*(-dsL-dsR))-y2/dsR+y2/dsL+dsL*y3/((dsR+dsL)*dsR);
 
      ds  = std::sqrt( dx*dx + dy*dy );
-     (*bound[i].bnx)(j) = -( -dy / ds );
-     (*bound[i].bny)(j) = -(  dx / ds );
+     bound[i].bnx(j) = -( -dy / ds );
+     bound[i].bny(j) = -(  dx / ds );
 
    }//    end do boundary_nodes0
 }  //   end do boundary_type0
@@ -1498,7 +1496,7 @@ cout << "DONE constructing the element-neighbor data " << endl;
 //     o-----*----------o
 //          /|  edge i
 //         / |
-//        /  o        Note: k-th neighbor is given by "(*node(j).nghbr)(k)"
+//        /  o        Note: k-th neighbor is given by "node(j).nghbr(k)"
 //       o
 //
 //  Consider the edge i
@@ -1514,8 +1512,8 @@ cout << "DONE constructing the element-neighbor data " << endl;
 //
 //   That is,  we have
 //
-//    n2 = (*node[n1].nghbr)(edge[i].kth_nghbr_of_1)
-//    n1 = (*node[n2].nghbr)(edge[i].kth_nghbr_of_2)
+//    n2 = node[n1].nghbr(edge[i].kth_nghbr_of_1)
+//    n1 = node[n2].nghbr(edge[i].kth_nghbr_of_2)
 //
 //   We make use of this data structure to access off-diagonal entries in Jacobian matrix.
 //
@@ -1531,7 +1529,7 @@ cout << "DONE constructing the element-neighbor data " << endl;
       //do k = 1, node[n2].nnghbrs
       for (size_t k = 0; k < node[n2].nnghbrs; k++) {
 
-         if ( n1 == (*node[n2].nghbr)(k) ) {
+         if ( n1 == node[n2].nghbr(k) ) {
          edge[i].kth_nghbr_of_2 = k;
          }
 
@@ -1540,7 +1538,7 @@ cout << "DONE constructing the element-neighbor data " << endl;
       //do k = 1, node[n1].nnghbrs
       for (size_t k = 0; k < node[n1].nnghbrs; k++) {
 
-         if ( n2 == (*node[n1].nghbr)(k) ) {
+         if ( n2 == node[n1].nghbr(k) ) {
          edge[i].kth_nghbr_of_1 = k;
          }
 
@@ -1558,8 +1556,8 @@ cout << "DONE constructing the element-neighbor data " << endl;
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbnodes; j++) {
 
-         node[ (*bound[i].bnode)[j][0] ].bmark   = i;
-         node[ (*bound[i].bnode)[j][0] ].nbmarks = node[ (*bound[i].bnode)[j][0] ].nbmarks + 1;
+         node[ bound[i].bnode[j][0] ].bmark   = i;
+         node[ bound[i].bnode[j][0] ].nbmarks = node[ bound[i].bnode[j][0] ].nbmarks + 1;
 
       }
    }
@@ -1579,12 +1577,12 @@ cout << "DONE constructing the element-neighbor data " << endl;
       bound[i].nbfaces = bound[i].nbnodes-1;
       cout << "nbfaces = " << bound[i].nbfaces << endl;
 
-      bound[i].bfnx = new Array2D<real>( bound[i].nbfaces , 1 );
-      bound[i].bfny = new Array2D<real>( bound[i].nbfaces , 1 );
-      bound[i].bfn  = new Array2D<real>( bound[i].nbfaces , 1 );
-      bound[i].belm = new Array2D<int>(  bound[i].nbfaces , 1 );
-      bound[i].kth_nghbr_of_1 = new Array2D<int>( bound[i].nbfaces , 1 );
-      bound[i].kth_nghbr_of_2 = new Array2D<int>( bound[i].nbfaces , 1 );
+      bound[i].bfnx = Array2D<real>( bound[i].nbfaces , 1 );
+      bound[i].bfny = Array2D<real>( bound[i].nbfaces , 1 );
+      bound[i].bfn  = Array2D<real>( bound[i].nbfaces , 1 );
+      bound[i].belm = Array2D<int>(  bound[i].nbfaces , 1 );
+      bound[i].kth_nghbr_of_1 = Array2D<int>( bound[i].nbfaces , 1 );
+      bound[i].kth_nghbr_of_2 = Array2D<int>( bound[i].nbfaces , 1 );
 
 
    }
@@ -1593,10 +1591,10 @@ cout << "DONE constructing the element-neighbor data " << endl;
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbfaces; j++) {
 
-         x1 = node[ (*bound[i].bnode)(j  ,0) ].x;
-         y1 = node[ (*bound[i].bnode)(j  ,0) ].y;
-         x2 = node[ (*bound[i].bnode)(j+1,0) ].x;
-         y2 = node[ (*bound[i].bnode)(j+1,0) ].y;
+         x1 = node[ bound[i].bnode(j  ,0) ].x;
+         y1 = node[ bound[i].bnode(j  ,0) ].y;
+         x2 = node[ bound[i].bnode(j+1,0) ].x;
+         y2 = node[ bound[i].bnode(j+1,0) ].y;
 
 
          if (j==0) {
@@ -1615,9 +1613,9 @@ cout << "DONE constructing the element-neighbor data " << endl;
             // cout << "bound[i].nbnodes = " << bound[i].nbnodes << endl;
          }
 
-         (*bound[i].bfn)(j)  =  std::sqrt( (x1-x2)*(x1-x2) + (y1-y2)*(y1-y2) );
-         (*bound[i].bfnx)(j) = -(y1-y2) / (*bound[i].bfn)(j);
-         (*bound[i].bfny)(j) =  (x1-x2) / (*bound[i].bfn)(j);
+         bound[i].bfn(j)  =  std::sqrt( (x1-x2)*(x1-x2) + (y1-y2)*(y1-y2) );
+         bound[i].bfnx(j) = -(y1-y2) / bound[i].bfn(j);
+         bound[i].bfny(j) =  (x1-x2) / bound[i].bfn(j);
 
       }
    }
@@ -1626,10 +1624,10 @@ cout << "DONE constructing the element-neighbor data " << endl;
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbfaces; j++) {
 
-         x1 = node[(*bound[i].bnode)[j  ][0] ].x;
-         y1 = node[(*bound[i].bnode)[j  ][0] ].y;
-         x2 = node[(*bound[i].bnode)[j+1][0] ].x;
-         y2 = node[(*bound[i].bnode)[j+1][0] ].y;
+         x1 = node[bound[i].bnode[j  ][0] ].x;
+         y1 = node[bound[i].bnode[j  ][0] ].y;
+         x2 = node[bound[i].bnode[j+1][0] ].x;
+         y2 = node[bound[i].bnode[j+1][0] ].y;
 
          // if (j==bound[i].nbfaces-1){ 
          //    cout << "weird i, j  = " << i << "  "  << j << endl;
@@ -1637,9 +1635,9 @@ cout << "DONE constructing the element-neighbor data " << endl;
          //    cout << "bound[i].nbfaces = " << bound[i].nbfaces << endl;
          // }
 
-         (*bound[i].bfn)(j)  =  std::sqrt( (x1-x2)*(x1-x2) + (y1-y2)*(y1-y2) );
-         (*bound[i].bfnx)(j) = -(y1-y2) / (*bound[i].bfn)(j);
-         (*bound[i].bfny)(j) =  (x1-x2) / (*bound[i].bfn)(j);
+         bound[i].bfn(j)  =  std::sqrt( (x1-x2)*(x1-x2) + (y1-y2)*(y1-y2) );
+         bound[i].bfnx(j) = -(y1-y2) / bound[i].bfn(j);
+         bound[i].bfny(j) =  (x1-x2) / bound[i].bfn(j);
 
       }
    }
@@ -1648,19 +1646,19 @@ cout << "DONE constructing the element-neighbor data " << endl;
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbfaces; j++) {
 
-         n1 = (*bound[i].bnode)[j  ][0];  //Left node
-         n2 = (*bound[i].bnode)[j+1][0];  //Right node
+         n1 = bound[i].bnode[j  ][0];  //Left node
+         n2 = bound[i].bnode[j+1][0];  //Right node
 
 
          for (size_t k = 0; k < node[n2].nnghbrs; k++) {
-            if ( n1 == (*node[n2].nghbr)(k) ) {
-               (*bound[i].kth_nghbr_of_2)(j) = k;
+            if ( n1 == node[n2].nghbr(k) ) {
+               bound[i].kth_nghbr_of_2(j) = k;
             }
          }
 
          for (size_t k = 0; k < node[n1].nnghbrs; k++) {
-            if ( n2 == (*node[n1].nghbr)(k) ) {
-               (*bound[i].kth_nghbr_of_1)(j) = k;
+            if ( n2 == node[n1].nghbr(k) ) {
+               bound[i].kth_nghbr_of_1(j) = k;
             }
          }
 
@@ -1691,8 +1689,8 @@ cout << "DONE constructing the element-neighbor data " << endl;
       for (size_t j = 0; j < bound[i].nbfaces; j++) {
 
          //   bface is defined by the nodes v1 and v2.
-         v1 = (*bound[i].bnode)(j) ;
-         v2 = (*bound[i].bnode)(j+1);
+         v1 = bound[i].bnode(j) ;
+         v2 = bound[i].bnode(j+1);
 
          found = false;
 
@@ -1714,8 +1712,8 @@ cout << "DONE constructing the element-neighbor data " << endl;
                im = ii+1;
                if (im > elm[ielm].nvtx-1 ) { im = im - (elm[ielm].nvtx-0); }//return to 0? (cannot use im = 0; }//)
               
-               vt1 = (*elm[ielm].vtx)(in); //(in); //TLM these are bad ?? 2020
-               vt2 = (*elm[ielm].vtx)(im); //TLM these are bad ?? 2020
+               vt1 = elm[ielm].vtx(in); //(in); //TLM these are bad ?? 2020
+               vt2 = elm[ielm].vtx(im); //TLM these are bad ?? 2020
 
 
                // if (j < 2) cout << " v = " << vt1 << "  " << v1 << "  " << vt2 << "  " << v2 << endl;
@@ -1739,7 +1737,7 @@ cout << "DONE constructing the element-neighbor data " << endl;
 
          if (found) {
             //cout << " GOOD: Boundary-adjacent element found" << endl;
-            (*bound[i].belm)(j) = ielm;
+            bound[i].belm(j) = ielm;
          }
          else {
             cout << " Boundary-adjacent element not found. Error..." << endl;
@@ -1802,7 +1800,7 @@ cout << "Generating CC scheme data......" << endl;
    //do i = 1, nelms
    for (size_t i = 0; i < nelms; i++) { 
       //allocate(elm(i).edge( elm(i).nnghbrs ) )
-      elm[i].edge = new Array2D<int>( elm[i].nnghbrs , 1 );
+      elm[i].edge = Array2D<int>( elm[i].nnghbrs , 1 );
    }
 
    //edges3 : do i = 1, nedges
@@ -1816,7 +1814,7 @@ cout << "Generating CC scheme data......" << endl;
       if (e1 > -1) {
          //do k = 1, elm[e1].nnghbrs;
          for (size_t k = 0; k < elm[e1].nnghbrs; k++) {
-            if ( (*elm[e1].nghbr)(k)==e2) (*elm[e1].edge)(k) = i;
+            if ( elm[e1].nghbr(k)==e2) elm[e1].edge(k) = i;
          }
       }
 
@@ -1824,7 +1822,7 @@ cout << "Generating CC scheme data......" << endl;
       if (e2 > -1) {
          //do k = 1, elm[e2].nnghbrs;
          for (size_t k = 0; k < elm[e2].nnghbrs; k++) {
-            if ( (*elm[e2].nghbr)(k)==e1)  (*elm[e2].edge)(k) = i;
+            if ( elm[e2].nghbr(k)==e1)  elm[e2].edge(k) = i;
          }
       }
 
@@ -1856,7 +1854,7 @@ cout << "Generating CC scheme data......" << endl;
    //elements4
    for (size_t i = 0; i < nelms; i++) {
       for (size_t k = 0; k < elm[i].nnghbrs; k++) {
-         jelm = (*elm[i].nghbr)(k);
+         jelm = elm[i].nghbr(k);
          if (jelm > i) {
             nfaces = nfaces + 1;
          }
@@ -1872,7 +1870,7 @@ cout << "Generating CC scheme data......" << endl;
    for ( size_t i = 0; i < nelms; i++) {
       //do k = 1, elm(i).nnghbrs
       for (size_t k = 0; k < elm[i].nnghbrs; k++) {
-         jelm = (*elm[i].nghbr)(k);
+         jelm = elm[i].nghbr(k);
 
          if (jelm > i) {
 
@@ -1881,7 +1879,7 @@ cout << "Generating CC scheme data......" << endl;
             face[nfaces-1].e1 = i;
             face[nfaces-1].e2 = jelm;
 
-            iedge = (*elm[i].edge)(k);
+            iedge = elm[i].edge(k);
             v1 = edge[iedge].n1;
             v2 = edge[iedge].n2;
 
@@ -1977,10 +1975,10 @@ cout << "Generating CC scheme data......" << endl;
       // (1)Add face-neighbors
       //do k = 1, elm(i).nnghbrs
       for (size_t k = 0; k < elm[i].nnghbrs; k++) {
-         if ( (*elm[i].nghbr)(k) > -1 ) {
+         if ( elm[i].nghbr(k) > -1 ) {
             elm[i].nvnghbrs = elm[i].nvnghbrs + 1;
 
-            elm[i].vnghbr.append( (*elm[i].nghbr)(k) );
+            elm[i].vnghbr.append( elm[i].nghbr(k) );
          }
       }
 
@@ -1989,7 +1987,7 @@ cout << "Generating CC scheme data......" << endl;
       // (2)Add vertex-neighbors
       //do k = 1, elm[i].nvtx
       for (size_t k = 0; k < elm[i].nvtx; k++) {
-         v1 = (*elm[i].vtx)(k);
+         v1 = elm[i].vtx(k);
 
          //velms : doj = 1, node[v1).nelms
          for (size_t j = 0; j < node[v1].nelms; j++) {
@@ -2064,7 +2062,7 @@ cout << "Generating CC scheme data......" << endl;
          cout << "Found dirichlet condition " << endl;
          //do j = 1, bound[i].nbfaces
          for (size_t i = 0; i < bound[i].nbfaces; i++) {
-            elm[ (*bound[i].belm)(j) ].bmark = 1;
+            elm[ bound[i].belm(j) ].bmark = 1;
          }//end do
       }
 
@@ -2108,7 +2106,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
 
    // //Local variables
    int i, j, n1, n2, ierr, k;
-   Array2D<real>*  sum_dav_i;
+   Array2D<real>  sum_dav_i; // value
    Array2D<real>  sum_dav(2,1), sum_bn(2,1);
    Array2D<real>  sum_bfn(2,1);
    real                   sum_volc, sum_vol;
@@ -2120,7 +2118,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    mag_dav = zero;
    mag_bn  = zero;
 
-   sum_dav_i = new Array2D<real>(nnodes,2);
+   sum_dav_i = Array2D<real>(nnodes,2);
 
 //--------------------------------------------------------------------------------
 // Directed area sum check
@@ -2128,20 +2126,20 @@ void EulerSolver2D::MainData2D::check_grid_data() {
 
 // Compute the sum of the directed area for each node.
 
-   (*sum_dav_i) = zero;
-   //print( (*sum_dav_i) );
+   sum_dav_i = zero;
+   //print( sum_dav_i );
    for (size_t i = 0; i < nedges; i++) {
       n1 = edge[i].n1;
       n2 = edge[i].n2;
-      (*sum_dav_i)(n1,0) = (*sum_dav_i)(n1,0) + edge[i].dav(0)*edge[i].da;
-      (*sum_dav_i)(n1,1) = (*sum_dav_i)(n1,1) + edge[i].dav(1)*edge[i].da;
-      (*sum_dav_i)(n2,0) = (*sum_dav_i)(n2,0) - edge[i].dav(0)*edge[i].da;
-      (*sum_dav_i)(n2,1) = (*sum_dav_i)(n2,1) - edge[i].dav(1)*edge[i].da;
+      sum_dav_i(n1,0) = sum_dav_i(n1,0) + edge[i].dav(0)*edge[i].da;
+      sum_dav_i(n1,1) = sum_dav_i(n1,1) + edge[i].dav(1)*edge[i].da;
+      sum_dav_i(n2,0) = sum_dav_i(n2,0) - edge[i].dav(0)*edge[i].da;
+      sum_dav_i(n2,1) = sum_dav_i(n2,1) - edge[i].dav(1)*edge[i].da;
       mag_dav = mag_dav + edge[i].da;
-      // cout << (*sum_dav_i)(n1,0) << endl;
-      // cout << (*sum_dav_i)(n2,0) << endl;
-      // cout << (*sum_dav_i)(n1,1) << endl;
-      // cout << (*sum_dav_i)(n2,1) << endl;
+      // cout << sum_dav_i(n1,0) << endl;
+      // cout << sum_dav_i(n2,0) << endl;
+      // cout << sum_dav_i(n1,1) << endl;
+      // cout << sum_dav_i(n2,1) << endl;
 
       // cout << edge[i].dav(0) << endl;
       // cout << edge[i].dav(1) << endl;
@@ -2156,14 +2154,14 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbfaces; j++) {
 
-      n1 = (*bound[i].bnode)(j);
-      n2 = (*bound[i].bnode)(j+1);
+      n1 = bound[i].bnode(j);
+      n2 = bound[i].bnode(j+1);
 
-      (*sum_dav_i)(n1,0) = (*sum_dav_i)(n1,0) + half*(*bound[i].bfnx)(j)*(*bound[i].bfn)(j);
-      (*sum_dav_i)(n1,1) = (*sum_dav_i)(n1,1) + half*(*bound[i].bfny)(j)*(*bound[i].bfn)(j);
+      sum_dav_i(n1,0) = sum_dav_i(n1,0) + half*bound[i].bfnx(j)*bound[i].bfn(j);
+      sum_dav_i(n1,1) = sum_dav_i(n1,1) + half*bound[i].bfny(j)*bound[i].bfn(j);
 
-      (*sum_dav_i)(n2,0) = (*sum_dav_i)(n2,0) + half*(*bound[i].bfnx)(j)*(*bound[i].bfn)(j);
-      (*sum_dav_i)(n2,1) = (*sum_dav_i)(n2,1) + half*(*bound[i].bfny)(j)*(*bound[i].bfn)(j);
+      sum_dav_i(n2,0) = sum_dav_i(n2,0) + half*bound[i].bfnx(j)*bound[i].bfn(j);
+      sum_dav_i(n2,1) = sum_dav_i(n2,1) + half*bound[i].bfny(j)*bound[i].bfn(j);
 
       }
    }
@@ -2173,11 +2171,11 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    sum_bn = 0;
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbnodes; j++) {
-         k = (*bound[i].bnode)(j);
-         if (j > 0 and k==(*bound[i].bnode)(0)) continue; //Skip if the last node is equal to the first node).
-         sum_bn(0)      = sum_bn(0)      + (*bound[i].bnx)(j)*(*bound[i].bn)(j);
-         sum_bn(1)      = sum_bn(1)      + (*bound[i].bny)(j)*(*bound[i].bn)(j);
-         mag_bn = mag_bn + abs((*bound[i].bn)(j));
+         k = bound[i].bnode(j);
+         if (j > 0 and k==bound[i].bnode(0)) continue; //Skip if the last node is equal to the first node).
+         sum_bn(0)      = sum_bn(0)      + bound[i].bnx(j)*bound[i].bn(j);
+         sum_bn(1)      = sum_bn(1)      + bound[i].bny(j)*bound[i].bn(j);
+         mag_bn = mag_bn + abs(bound[i].bn(j));
       }
       mag_bn = mag_bn/real(bound[i].nbnodes);//
    }
@@ -2196,34 +2194,34 @@ void EulerSolver2D::MainData2D::check_grid_data() {
 // Sum of the directed area vectors must vanish at every node.
 
    for (size_t i = 0; i < nnodes; i++) {
-         if ( std::abs( (*sum_dav_i)(i,0) ) > 1.0e-4 * mag_dav or 
-               std::abs( (*sum_dav_i)(i,1) ) > 1.0e-4 * mag_dav)
+         if ( std::abs( sum_dav_i(i,0) ) > 1.0e-4 * mag_dav or 
+               std::abs( sum_dav_i(i,1) ) > 1.0e-4 * mag_dav)
          {
             cout << "Error: Sum of the directed area vectors large sum_dav...\n";
             cout  << " --- node=" << i << "\n"
                   << " (x,y)=" << node[i].x << " , " << node[i].y << "\n"
-                  << " sum_dav=" << (*sum_dav_i)(i,0) << " , " << (*sum_dav_i)(i,1) << endl;
+                  << " sum_dav=" << sum_dav_i(i,0) << " , " << sum_dav_i(i,1) << endl;
             cout << "-------------------------------------------------------" << endl;
             //std::exit(0);//stop program
          }
    }
-   //print( (*sum_dav_i) );
+   //print( sum_dav_i );
 
    cout << "--- Max sum of directed area vector around a node:" << endl;
-   // cout << "  max(sum_dav_i_x) = " <<  maxval((*sum_dav_i)(:,0)) << endl;
-   // cout << "  max(sum_dav_i_y) = " <<  maxval((*sum_dav_i)(:,1)) << endl;
-   cout << "  max(sum_dav_i_x) = " <<  MaxColVal( (*sum_dav_i),0) << endl;
-   cout << "  max(sum_dav_i_y) = " <<  MaxColVal( (*sum_dav_i),1) << endl;
+   // cout << "  max(sum_dav_i_x) = " <<  maxval(sum_dav_i(:,0)) << endl;
+   // cout << "  max(sum_dav_i_y) = " <<  maxval(sum_dav_i(:,1)) << endl;
+   cout << "  max(sum_dav_i_x) = " <<  MaxColVal( sum_dav_i,0) << endl;
+   cout << "  max(sum_dav_i_y) = " <<  MaxColVal( sum_dav_i,1) << endl;
 
 
 
 
-   if (MaxColVal( abs( (*sum_dav_i) ) , 0 ) > 1.0e-12 * mag_dav or
-      MaxColVal( abs( (*sum_dav_i) ) , 1 ) > 1.0e-12 * mag_dav)   
+   if (MaxColVal( abs( sum_dav_i ) , 0 ) > 1.0e-12 * mag_dav or
+      MaxColVal( abs( sum_dav_i ) , 1 ) > 1.0e-12 * mag_dav)   
    {
       cout << "--- Max sum of directed area vector around a node:" << endl;
-      cout << "  max(sum_dav_i_x) = " <<  MaxColVal( (*sum_dav_i), 0) << endl;
-      cout << "  max(sum_dav_i_y) = " <<  MaxColVal( (*sum_dav_i), 1) << endl;
+      cout << "  max(sum_dav_i_x) = " <<  MaxColVal( sum_dav_i, 0) << endl;
+      cout << "  max(sum_dav_i_y) = " <<  MaxColVal( sum_dav_i, 1) << endl;
       cout << "Error: directed area vectors do not sum to zero..." << endl;
       std::exit(0);//stop
    }
@@ -2233,13 +2231,13 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    cout << "sum_dav 0 = " << sum_dav(0) << endl;
    cout << "sum_dav 1 = " << sum_dav(1) << endl;
    for (size_t i = 0; i < nnodes; i++) {
-      sum_dav(0) = sum_dav(0) + (*sum_dav_i)(i,0) ;
-      sum_dav(1) = sum_dav(1) + (*sum_dav_i)(i,1) ;
-      // cout << "sum_dav i,0 =" << (*sum_dav_i)(i,0)  << endl;
-      // cout << "sum_dav i,1 =" << (*sum_dav_i)(i,1) << endl;
-      //cout << "sum_dav i =" << (*sum_dav_i)(i,0) << sum_dav(0) << endl;
-      //cout << "sum_dav i =" << (*sum_dav_i)(i,1) << sum_dav(1) << endl;
-      //cout << " add them = " << sum_dav(0) + (*sum_dav_i)(i,0) << endl;
+      sum_dav(0) = sum_dav(0) + sum_dav_i(i,0) ;
+      sum_dav(1) = sum_dav(1) + sum_dav_i(i,1) ;
+      // cout << "sum_dav i,0 =" << sum_dav_i(i,0)  << endl;
+      // cout << "sum_dav i,1 =" << sum_dav_i(i,1) << endl;
+      //cout << "sum_dav i =" << sum_dav_i(i,0) << sum_dav(0) << endl;
+      //cout << "sum_dav i =" << sum_dav_i(i,1) << sum_dav(1) << endl;
+      //cout << " add them = " << sum_dav(0) + sum_dav_i(i,0) << endl;
    }
 
    cout << "--- Global sum of the directed area vector:" << endl;
@@ -2264,8 +2262,8 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    //    do j = 1, bound[i].nbfaces
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbfaces; j++) {
-         sum_bfn(0) =  sum_bfn(0) + (*bound[i].bfnx)(j)*(*bound[i].bfn)(j);
-         sum_bfn(1) =  sum_bfn(1) + (*bound[i].bfny)(j)*(*bound[i].bfn)(j);
+         sum_bfn(0) =  sum_bfn(0) + bound[i].bfnx(j)*bound[i].bfn(j);
+         sum_bfn(1) =  sum_bfn(1) + bound[i].bfny(j)*bound[i].bfn(j);
       }
    }
 
@@ -2455,12 +2453,12 @@ void EulerSolver2D::MainData2D::compute_ar() {
       //do k = 1, elm[i].nvtx
       for (size_t k = 0; k < elm[i].nvtx; k ++) {
 
-         n1 = (*elm[i].vtx)(k);
+         n1 = elm[i].vtx(k);
          if (k == elm[i].nvtx-1) {
-            n2 = (*elm[i].vtx)(0);
+            n2 = elm[i].vtx(0);
          }
          else {
-            n2 = (*elm[i].vtx)(k+1);
+            n2 = elm[i].vtx(k+1);
          }
 
          side(k) = std::sqrt( (node[n2].x-node[n1].x) * (node[n2].x-node[n1].x) \
@@ -2614,34 +2612,34 @@ void EulerSolver2D::MainData2D::write_tecplot_file(const std::string& datafile) 
    for (int i=0; i<nnodes; ++i) {
 
       real mach = std::sqrt(
-        ( (*node[i].w)(1)*(*node[i].w)(1)  + (*node[i].w)(2) *(*node[i].w)(2) ) /
-        ( gamma * (*node[i].w)(3) / (*node[i].w)(0)  )
+        ( node[i].w(1)*node[i].w(1)  + node[i].w(2) *node[i].w(2) ) /
+        ( gamma * node[i].w(3) / node[i].w(0)  )
       );
 
       outfile  << node[i].x << '\t' 
                << node[i].y << "\t" 
-               << (*node[i].w)(0) << "\t" 
-               << (*node[i].w)(1) << "\t" 
-               << (*node[i].w)(2) << "\t" 
-               << (*node[i].w)(3) << "\t" 
+               << node[i].w(0) << "\t" 
+               << node[i].w(1) << "\t" 
+               << node[i].w(2) << "\t" 
+               << node[i].w(3) << "\t" 
                << mach << "\n" ; 
    }
    //--------------------------------------------------------------------------------
    for ( int i = 0; i < nelms; ++i ) {
       //Triangles
       if (elm[i].nvtx==3) {
-         outfile  << (*elm[i].vtx)(0) + 1 << '\t' 
-                  << (*elm[i].vtx)(1) + 1 << '\t' 
-                  << (*elm[i].vtx)(2) + 1 << '\t' 
-                  << (*elm[i].vtx)(2) + 1 <<  "\n"; //The last one is a dummy.
+         outfile  << elm[i].vtx(0) + 1 << '\t' 
+                  << elm[i].vtx(1) + 1 << '\t' 
+                  << elm[i].vtx(2) + 1 << '\t' 
+                  << elm[i].vtx(2) + 1 <<  "\n"; //The last one is a dummy.
       }
 
       //Quadrilaterals
       else if (elm[i].nvtx==4) {
-         outfile  << (*elm[i].vtx)(0) + 1 << '\t' 
-                  << (*elm[i].vtx)(1) + 1 << '\t' 
-                  << (*elm[i].vtx)(2) + 1 << '\t' 
-                  << (*elm[i].vtx)(3) + 1 <<  "\n"; 
+         outfile  << elm[i].vtx(0) + 1 << '\t' 
+                  << elm[i].vtx(1) + 1 << '\t' 
+                  << elm[i].vtx(2) + 1 << '\t' 
+                  << elm[i].vtx(3) + 1 <<  "\n"; 
 
       }
    }
@@ -2694,18 +2692,18 @@ void EulerSolver2D::MainData2D::write_grid_file(const std::string& datafile) {//
    for ( int i = 0; i < nelms; ++i ) {
       //Triangles
       if (elm[i].nvtx==3) {
-         outfile  << (*elm[i].vtx)(0,0) << '\t' 
-                  << (*elm[i].vtx)(1,0) << '\t' 
-                  //<< (*elm[i].vtx)(2,0) << '\t' 
-                  << (*elm[i].vtx)(2,0) <<  "\n"; //The last one is a dummy.
+         outfile  << elm[i].vtx(0,0) << '\t' 
+                  << elm[i].vtx(1,0) << '\t' 
+                  //<< elm[i].vtx(2,0) << '\t' 
+                  << elm[i].vtx(2,0) <<  "\n"; //The last one is a dummy.
       }
 
       //Quadrilaterals
       else if (elm[i].nvtx==4) {
-         outfile  << (*elm[i].vtx)(0,0) << '\t' 
-                  << (*elm[i].vtx)(1,0) << '\t' 
-                  << (*elm[i].vtx)(2,0) << '\t' 
-                  << (*elm[i].vtx)(3,0) <<  "\n"; //The last one is a dummy.
+         outfile  << elm[i].vtx(0,0) << '\t' 
+                  << elm[i].vtx(1,0) << '\t' 
+                  << elm[i].vtx(2,0) << '\t' 
+                  << elm[i].vtx(3,0) <<  "\n"; //The last one is a dummy.
 
       }
    }
@@ -2761,7 +2759,7 @@ void EulerSolver2D::MainData2D::write_grid_file(const std::string& datafile) {//
 
    for (size_t i = 0; i < nbound; i++) {
       for (size_t j = 0; j < bound[i].nbnodes; j++) {
-         outfile << (*bound[i].bnode)(j,0) << "\n";
+         outfile << bound[i].bnode(j,0) << "\n";
       }
    }
 // // Inflow boundary

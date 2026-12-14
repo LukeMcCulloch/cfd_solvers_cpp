@@ -302,11 +302,11 @@ void program_2D_euler_rk2(){
 
    for (size_t i = 0; i < E2Ddata.nnodes; i++) {
    
-      E2Ddata.node[i].u     = new Array2D<real>(E2Ddata.nq,1);
-      E2Ddata.node[i].du    = new Array2D<real>(E2Ddata.nq,1);
-      E2Ddata.node[i].w     = new Array2D<real>(E2Ddata.nq,1);
-      E2Ddata.node[i].gradw = new Array2D<real>(E2Ddata.nq,2); //<- 2: x and y components.
-      E2Ddata.node[i].res   = new Array2D<real>(E2Ddata.nq,1);
+      E2Ddata.node[i].u     = Array2D<real>(E2Ddata.nq,1);
+      E2Ddata.node[i].du    = Array2D<real>(E2Ddata.nq,1);
+      E2Ddata.node[i].w     = Array2D<real>(E2Ddata.nq,1);
+      E2Ddata.node[i].gradw = Array2D<real>(E2Ddata.nq,2); //<- 2: x and y components.
+      E2Ddata.node[i].res   = Array2D<real>(E2Ddata.nq,1);
    }
 
    std::cout << "E2Ddata.nq, = " << E2Ddata.nq << std::endl;
