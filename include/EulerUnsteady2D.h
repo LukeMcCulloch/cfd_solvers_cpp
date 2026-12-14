@@ -149,8 +149,8 @@
 //*
 //=================================
 // include guard
-#ifndef __eulerUnsteady2d_INCLUDED__
-#define __eulerUnsteady2d_INCLUDED__
+#ifndef EULER_UNSTEADY_2D_H
+#define EULER_UNSTEADY_2D_H
 
 // math
 #include <math.h>       /* copysign */

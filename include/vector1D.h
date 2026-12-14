@@ -2,8 +2,8 @@
 // Specialization of std::vector to CFD unstructured uses
 //
 //=================================
-#ifndef _VECTOR1D_
-#define _VECTOR1D_
+#ifndef VECTOR_1D_H
+#define VECTOR_1D_H
 
 #include <vector>
 

@@ -187,17 +187,18 @@
 #include "EulerUnsteady2D.h"
 #include "EulerUnsteady2D_basic_package.h"
 
-//======================================
-//using namespace std;
 
-//======================================
-//
-//namespace EulerSolver2D{
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <vector>
+using std::cout;
+using std::endl;
+using std::max;
+using std::ofstream;
+using std::vector;
 
 
-
-// EulerSolver2D::MainData2D::MainData2D(std::string datafile_grid_in, 
-//                                                std::string datafile_bcmap_in) {
 
 EulerSolver2D::MainData2D::MainData2D() {
 
@@ -209,29 +210,14 @@ EulerSolver2D::MainData2D::MainData2D() {
 
 
 EulerSolver2D::MainData2D::~MainData2D() {
-   printf("destruct MainData2D");
-
-   // seg faults..
-   delete [] node; //ok
-   delete [] elm; //ok
-   delete [] edge;  //ok
-   delete [] bound; //ok
-   // delete [] face;  //sf never allocated
-
-   // invalid pointers
-   // delete node;
-   // delete elm;
-   // delete edge;
-   // delete bound;
-   // delete face;
+   
+   delete [] node; 
+   delete [] elm; 
+   delete [] edge;  
+   delete [] bound; 
+   
 }
 
-// EulerSolver2D::Solver::Solver(){}
-
-
-// EulerSolver2D::Solver::~Solver(){
-//    printf("destruct Solver");
-// }
 
 
 // //********************************************************************************

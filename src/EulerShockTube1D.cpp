@@ -108,14 +108,16 @@
 // 1D Euler approximate Riemann sovler
 #include "../include/EulerShockTube1D.h"
 
-//======================================
-//using namespace std;
-//using std::cout;
-//using namespace EulerSolver1D;
 
-//======================================
-//fwd declarations moved to header
-
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <vector>
+using std::cout;
+using std::endl;
+using std::max;
+using std::ofstream;
+using std::vector;
 
 
 EulerSolver1D::Solver::Solver(){

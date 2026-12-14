@@ -1,8 +1,8 @@
 
 //=================================
 // include guard
-#ifndef __MATHGEOMETRY_INCLUDED__
-#define __MATHGEOMETRY_INCLUDED__
+#ifndef MATH_GEOMETRY_H
+#define MATH_GEOMETRY_H
 
 #define REAL_IS_DOUBLE true
 #ifdef REAL_IS_DOUBLE

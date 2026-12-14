@@ -1,7 +1,7 @@
 //=================================
 // include guard
-#ifndef __driver_INCLUDED__
-#define __driver_INCLUDED__
+#ifndef DRIVER_H
+#define DRIVER_H
 
 //=================================
 // 2D grid generation

@@ -65,8 +65,8 @@
 
 //=================================
 // include guard
-#ifndef __gridGen2D_INCLUDED__
-#define __gridGen2D_INCLUDED__
+#ifndef GRID_GEN_2D_H
+#define GRID_GEN_2D_H
 
 
 

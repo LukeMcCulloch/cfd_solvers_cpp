@@ -1,7 +1,7 @@
 //=================================
 // include guard
-#ifndef __eulershock1d_INCLUDED__
-#define __eulershock1d_INCLUDED__
+#ifndef EULER_SHOCK_TUBE_1D_H
+#define EULER_SHOCK_TUBE_1D_H
 
 
 //======================================
@@ -9,6 +9,7 @@
 #include "../include/tests_array.hpp"
 #include "../include/array_template.hpp"
 #include "../include/arrayops.hpp"
+
 
 
 namespace EulerSolver1D

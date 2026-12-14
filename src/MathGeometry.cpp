@@ -1,5 +1,15 @@
 #include "../include/MathGeometry.h"
 
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <vector>
+using std::cout;
+using std::endl;
+using std::max;
+using std::ofstream;
+using std::vector;
+
 //********************************************************************************
 //* Compute the area of the triangle defined by the nodes, 1, 2, 3.
 //*
@@ -17,7 +27,7 @@ real tri_area(real x1, real x2, real x3, real y1, real y2, real y3) {
     if (result < 1.e-10) {
       cout << "ERROR: triangle with bad area" << endl;
       cout << "triangle area = " << result << endl;
-      std::exit(0);
+      std::exit(EXIT_FAILURE);
     }
     return result;
  }

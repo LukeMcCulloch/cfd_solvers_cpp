@@ -1,7 +1,7 @@
 //=================================
 // include guard
-#ifndef __TESTS_ARRAY_INCLUDED__
-#define __TESTS_ARRAY_INCLUDED__
+#ifndef TESTS_ARRAY_HPP
+#define TESTS_ARRAY_HPP
 
 //=================================
 // the actual function

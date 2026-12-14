@@ -81,6 +81,16 @@
 
 #include <math.h>       // sqrt
 
+
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <vector>
+using std::cout;
+using std::endl;
+using std::max;
+using std::ofstream;
+using std::vector;
 using std::cout;
 using std::endl;
 
@@ -701,7 +711,7 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
             cout << "  (x3,y3)=" << x3 << y3  << endl;
             cout << "  (x4,y4)=" << x4 << y4  << endl;
             cout << "  (xc,yc)=" << xc << yc  << endl;
-            std::exit(0);
+            std::exit(EXIT_FAILURE);
          }
 
          //cout << " tri area 2" << endl;
@@ -712,7 +722,7 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
             cout << "  (x3,y3)=" << x3 << y3  << endl;
             cout << "  (x4,y4)=" << x4 << y4  << endl;
             cout << "  (xc,yc)=" << xc << yc  << endl;
-            std::exit(0);
+            std::exit(EXIT_FAILURE);
          }
 
          //cout << " tri area 3" << endl;
@@ -723,7 +733,7 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
             cout << "  (x3,y3)=" << x3 << y3 << endl;
             cout << "  (x4,y4)=" << x4 << y4 << endl;
             cout << "  (xc,yc)=" << xc << yc << endl;
-            std::exit(0);
+            std::exit(EXIT_FAILURE);
          }
 
          //cout << " tri area 4" << endl;
@@ -734,13 +744,13 @@ void EulerSolver2D::MainData2D::construct_grid_data(){
             cout << "  (x3,y3)=" << x3 << y3  << endl;
             cout << "  (x4,y4)=" << x4 << y4  << endl;
             cout << "  (xc,yc)=" << xc << yc  << endl;
-            std::exit(0);
+            std::exit(EXIT_FAILURE);
          }
 
       }//    endif tri_or_quad
       else {
          cout << "ERROR: not a tri or quad" << endl;
-         std:exit(0);
+         std::exit(EXIT_FAILURE);
       }
 
    }//   end do elements (i loop)
@@ -1261,7 +1271,7 @@ cout << "DONE constructing the element-neighbor data " << endl;
       //    cout << " edge dav after division = " <<  edge[i].dav(0) <<  " " << edge[i].dav(1) << endl;
       //    if (edge[i].da < 1.e-5) {
       //       cout << "ERROR: collapsed edge" << endl;
-      //       //std::exit(0);
+      //       //std::exit(EXIT_FAILURE);
       //    }
       //    //pi += 1;
       // }
@@ -1741,7 +1751,7 @@ cout << "DONE constructing the element-neighbor data " << endl;
          }
          else {
             cout << " Boundary-adjacent element not found. Error..." << endl;
-            std::exit(0);//stop
+            std::exit(EXIT_FAILURE);//stop
          }
 
       }
@@ -1898,7 +1908,7 @@ cout << "Generating CC scheme data......" << endl;
             //    cout << "jelm = " << jelm << endl;
             //    cout << "elm[jelm].bmark = " << elm[jelm].bmark << "\n";
             //    cout << "-------------------------------------------"<< endl;
-            //    std::exit(0); 
+            //    std::exit(EXIT_FAILURE); 
             // }
       //    Skip boundary faces.
          }
@@ -1925,7 +1935,7 @@ cout << "Generating CC scheme data......" << endl;
       face[i].dav    = face[i].dav / face[i].da;
       if (face[i].da < 1.e-10) {
          cout << "ERROR: collapsed face" << endl;
-         std::exit(0);
+         std::exit(EXIT_FAILURE);
       }
 
    } //end do faces
@@ -2039,7 +2049,7 @@ cout << "Generating CC scheme data......" << endl;
       if (elm[i].nvnghbrs < 3) {
          cout << "--- Not enough neighbors: elm = " << i << 
                   "elm[i].nvnghbrs= " << elm[i].nvnghbrs << endl;
-         //std::exit(0);
+         //std::exit(EXIT_FAILURE);
       }
 
    }// elements7 loop
@@ -2188,7 +2198,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    cout << "    sum of bn_x = " << sum_bn(0)  << endl;
    cout << "    sum of bn_y = " << sum_bn(1)  << endl;
    cout << "Error: boundary normal vectors do not sum to zero..." << endl;
-   std::exit(0);//stop program
+   std::exit(EXIT_FAILURE);//stop program
 }
 
 // Sum of the directed area vectors must vanish at every node.
@@ -2202,7 +2212,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
                   << " (x,y)=" << node[i].x << " , " << node[i].y << "\n"
                   << " sum_dav=" << sum_dav_i(i,0) << " , " << sum_dav_i(i,1) << endl;
             cout << "-------------------------------------------------------" << endl;
-            //std::exit(0);//stop program
+            //std::exit(EXIT_FAILURE);//stop program
          }
    }
    //print( sum_dav_i );
@@ -2223,7 +2233,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
       cout << "  max(sum_dav_i_x) = " <<  MaxColVal( sum_dav_i, 0) << endl;
       cout << "  max(sum_dav_i_y) = " <<  MaxColVal( sum_dav_i, 1) << endl;
       cout << "Error: directed area vectors do not sum to zero..." << endl;
-      std::exit(0);//stop
+      std::exit(EXIT_FAILURE);//stop
    }
 
 // Of course, the global sum of the directed area vector sum must vanish.
@@ -2249,7 +2259,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    cout << "--- Global sum of the directed area vector:" << endl;
    cout << "    sum of dav_x = " <<  sum_dav(0) << endl;
    cout << "    sum of dav_y = " <<  sum_dav(1) << endl;
-   std::exit(0);//stop
+   std::exit(EXIT_FAILURE);//stop
   }
 
 
@@ -2276,7 +2286,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    cout << "--- Global sum of the boundary face normal vector:" << endl;
    cout << "    sum of bfn_x = " <<  sum_bfn(0) << endl;
    cout << "    sum of bfn_y = " <<  sum_bfn(1) << endl;
-   std::exit(0);//stop
+   std::exit(EXIT_FAILURE);//stop
   }
 
 //--------------------------------------------------------------------------------
@@ -2359,7 +2369,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
    cout << " " << endl;
 
 
-   if (ierr > 0) std::exit(0);//stop
+   if (ierr > 0) std::exit(EXIT_FAILURE);//stop
 
    if (abs(sum_vol-sum_volc) > 1.0e-08 *sum_vol)   {
       cout << "--- Global sum of volume: must be the same" << endl;
@@ -2367,7 +2377,7 @@ void EulerSolver2D::MainData2D::check_grid_data() {
       cout << "    sum of vol  = " <<  sum_vol << endl;
       cout << " sum_vol-sum_volc  = " <<  sum_vol-sum_volc << endl;
       cout << "Error: sum of dual volumes and cell volumes do not match..." << endl;
-      std::exit(0);//stop
+      std::exit(EXIT_FAILURE);//stop
    }
 
    check_skewness_nc();

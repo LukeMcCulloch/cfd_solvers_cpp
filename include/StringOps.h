@@ -1,7 +1,7 @@
 //=================================
 // include guard
-#ifndef __STRINGOPS_INCLUDED__
-#define __STRINGOPS_INCLUDED__
+#ifndef STRING_OPS_H
+#define STRING_OPS_H
 
 // #include <algorithm> 
 // #include <cctype>

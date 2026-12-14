@@ -27,6 +27,17 @@
 // math
 #include <cmath>          // std::isfinite, copysign, sqrt
 
+
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <vector>
+using std::cout;
+using std::endl;
+using std::max;
+using std::ofstream;
+using std::vector;
+
 //using Eigen::Dynamic;
 using Eigen::MatrixXd;
 
@@ -58,9 +69,7 @@ using Eigen::MatrixXd;
 EulerSolver2D::Solver::Solver(){}
 
 
-EulerSolver2D::Solver::~Solver(){
-   printf("destruct Solver");
-}
+EulerSolver2D::Solver::~Solver(){}
 
 
 //********************************************************************************
@@ -130,7 +139,7 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
       //- 1st Stage of Runge-Kutta:
       //-----------------------------
       compute_residual_ncfv(E2Ddata, 1);
-      //std::exit(0);
+      //std::exit(EXIT_FAILURE);
 
       
       //   Compute Res(u^n)
@@ -181,7 +190,7 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
 
       // timestep_tec = "shock_u_star_"+ std::to_string(i_time_step) + ".dat";
       // E2Ddata.write_tecplot_file(timestep_tec);
-      //std::exit(0);
+      //std::exit(EXIT_FAILURE);
 
 
       //-----------------------------
@@ -191,8 +200,8 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
       //   Compute Res(u^*)
       compute_residual_ncfv(E2Ddata, 2);
       //compute_residual_ncfv(E2Ddata, 2);
-      //std::exit(0);
-      //if (i_time_step==500) std::exit(0);
+      //std::exit(EXIT_FAILURE);
+      //if (i_time_step==500) std::exit(EXIT_FAILURE);
 
       //   Compute 1/2*(u^n + u^*)
       for (size_t i=0; i<E2Ddata.nnodes; ++i) {
@@ -205,7 +214,7 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
 
       //timestep_tec = "shock_u_half"+ std::to_string(i_time_step) + ".dat";
       //E2Ddata.write_tecplot_file(timestep_tec);
-      //std::exit(0);
+      //std::exit(EXIT_FAILURE);
 
       //   2nd Stage => u^{n+1} = 1/2*(u^n + u^*) - 1/2*dt/dx*Res(u^*)
       update_solution(E2Ddata, half,dt,E2Ddata.CFL);
@@ -681,7 +690,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
          //std::cout << " Invalid input for limiter_type = ", E2Ddata.limiter_type << std::endl;
          std::cout << " Choose none or vanalbada, and try again."<< "\n";
          std::cout <<  " ... Stop."<< "\n";
-         std::exit(0);
+         std::exit(EXIT_FAILURE);
 
       } //endif limiter
 
@@ -799,7 +808,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
    } //end loop edges
    //--------------------------------------------------------------------------------
 
-   //std::exit(0);
+   //std::exit(EXIT_FAILURE);
 
 
 
@@ -840,7 +849,7 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
       //    std::cout << "\nString 1 is smaller as compared to String 2." << std::endl;
       // else
       //    std::cout << "\nString 1 is greater as compared to String 2." << std::endl;
-      //    std::exit(0);
+      //    std::exit(EXIT_FAILURE);
       
       //------------------------------------------------
       //  BC: Upwind flux via freestream values
@@ -1988,7 +1997,7 @@ void EulerSolver2D::Solver::compute_gradient_nc(
       else {
 
          cout << " Invalid input value -> " << trim(grad_type);
-         std::exit(0); //stop
+         std::exit(EXIT_FAILURE); //stop
 
       }
       //-------------------------------------------------
@@ -2189,7 +2198,7 @@ void EulerSolver2D::Solver::lsq01_2x2_coeff_nc(
 
       if (inghbr == inode) {
          cout << "ERROR: nodes must differ//" << endl;
-         std::exit(0);
+         std::exit(EXIT_FAILURE);
       }
       dx = E2Ddata.node[inghbr].x - E2Ddata.node[inode].x;
       dy = E2Ddata.node[inghbr].y - E2Ddata.node[inode].y;
@@ -2209,7 +2218,7 @@ void EulerSolver2D::Solver::lsq01_2x2_coeff_nc(
    det = a(0,0)*a(1,1) - a(0,1)*a(1,0);
    if (std::abs(det) < 1.0e-14) {
       cout << " Singular: LSQ det = " <<  det <<  " i= " <<  inode;
-      std::exit(0);
+      std::exit(EXIT_FAILURE);
     }
 
    // invert andE2Ddatainverse(0,1) = -a(1,0)/det;
@@ -2303,7 +2312,7 @@ void EulerSolver2D::Solver::lsq02_5x5_coeff2_nc(
          in      = E2Ddata.node[i].nghbr(k);
          // if (in >= E2Ddata.node[i].nnghbrs) {
          //    cout << "ERROR: in >= nnghbrs " << in << " " << E2Ddata.node[i].nnghbrs << endl;
-         //    std::exit(0);
+         //    std::exit(EXIT_FAILURE);
          // }
          //cout << " i = " << i << " k = " << k << endl;
          E2Ddata.node[i].dx(k)   = E2Ddata.node[in].x - E2Ddata.node[i].x;
@@ -2354,12 +2363,12 @@ void EulerSolver2D::Solver::lsq02_5x5_coeff2_nc(
                   cout << "          (x,y) = " << E2Ddata.node[in].x << E2Ddata.node[in].y << "\n";
                   cout << "- Neighbor node = " << in << "\n";
                   cout << "          (x,y) = " << E2Ddata.node[in].x << E2Ddata.node[in].y << "\n";
-                  std::exit(0);
+                  std::exit(EXIT_FAILURE);
                }
 
             }
 
-            if (i < E2Ddata.maxit-1 & ell < E2Ddata.maxit-1) {
+            if (i < E2Ddata.maxit-1 && ell < E2Ddata.maxit-1) {
                cout << " ---------TOP---------- " << endl;
                cout << " E2Ddata.node[in].x = " << E2Ddata.node[in].x << endl;
                cout << " E2Ddata.node[in].y = " << E2Ddata.node[in].y << endl;
@@ -2484,7 +2493,7 @@ void EulerSolver2D::Solver::lsq02_5x5_coeff2_nc(
       }
       // if (ainv.istat>=0) {
       //    cout << "Problem in solving the linear system//: Quadratic_LSJ_Matrix \n";
-      //    std::exit(0);
+      //    std::exit(EXIT_FAILURE);
       // }
 
       //  Now compute the coefficients for neighbors.
@@ -2562,7 +2571,7 @@ real EulerSolver2D::Solver::lsq_weight(
    else if (trim(E2Ddata.gradient_weight) == "inverse_distance") {
 
       // cout << "INVERSE DISTANCE  = " << endl;
-      // std::exit(0);
+      // std::exit(EXIT_FAILURE);
 
 
       distance = std::sqrt(dx*dx + dy*dy);
@@ -2570,10 +2579,14 @@ real EulerSolver2D::Solver::lsq_weight(
       real val = std::pow(distance, E2Ddata.gradient_weight_p);
       if (val < 1.e-6) {
          cout << "ERROR: distance is 0" << endl;
-         std::exit(0);
+         std::exit(EXIT_FAILURE);
       }
 
       lsq_weight = one / val;
+   }
+   else {
+      cout << "ERROR: unknown gradient_weight " << E2Ddata.gradient_weight << endl;
+      std::exit(EXIT_FAILURE);
    }
    
    //cout << " lsq_weight = " << lsq_weight << endl;

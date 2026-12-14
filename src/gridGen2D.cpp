@@ -81,11 +81,23 @@
 #include <cstring> //needed for memset
 #include <string.h>
 
+
+#include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <vector>
+using std::cout;
+using std::endl;
+using std::max;
+using std::ofstream;
+using std::vector;
+
 //======================================
 // my simple array class template (type)
 #include "../include/tests_array.hpp"
 #include "../include/array_template.hpp"
 #include "../include/arrayops.hpp"
+
 
 //======================================
 // my simple vector class template
@@ -101,7 +113,6 @@
 
 
 Grid2D::gridGen2D::~gridGen2D(){
-    printf("destruct gridGen2D");
     delete xs;
     delete ys;
     delete tria;

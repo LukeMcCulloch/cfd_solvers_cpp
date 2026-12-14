@@ -1,7 +1,7 @@
 //=================================
 // include guard
-#ifndef __ARRAY_TEMPLATE_INCLUDED__
-#define __ARRAY_TEMPLATE_INCLUDED__
+#ifndef ARRAY_TEMPLATE_HPP
+#define ARRAY_TEMPLATE_HPP
 
 
 //=================================
@@ -19,18 +19,6 @@
 #include <sstream>
 
 #include "storage.hpp"
-
-
-// TODO (modern C++ cleanup commit): remove these.  using-declarations at
-// global scope in a header leak into every file that includes it; several
-// .cpp files currently rely on them.
-//=================================
-using std::cout;
-using std::cin;
-using std::endl;
-using std::numeric_limits;
-using std::ofstream;
-using std::max;
 
 
 

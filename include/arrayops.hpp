@@ -2,8 +2,8 @@
 
 //=================================
 // include guard
-#ifndef __ARRAYOPS_TEMPLATE_INCLUDED__
-#define __ARRAYOPS_TEMPLATE_INCLUDED__
+#ifndef ARRAYOPS_HPP
+#define ARRAYOPS_HPP
 
 // template <class T>
 // class Array2D; //fwd declaration
@@ -245,7 +245,27 @@ Dot(const Array2D<T>& a, const Array2D<T>& b) {
 
 
 
+// for the unused Gauss-Seidel inverse (replaced by Eigen)
+// template <class T>
+// T Dotscalar(const Array2D<T>& a, const Array2D<T>& b) {
+// 	assert(a.cols() == 1);
+// 	assert(b.cols() == 1);
+// 	assert(a.rows() == b.rows());
 
+//     T c;
+//     c = 0.;
+//     for( size_t i=0; i<a.rows(); ++i ) {
+//         for( size_t k=0; k<b.rows(); ++k ) {
+//             c += a(i,0) * b(k),0;
+//         }
+//     }
+//     return c;
+// }
+
+
+// unused, but old one seems wrong and has possibly confusing name
+// leaving it above for future work if I choose to compute my own 5x5 inverses again. 
+// (replaced by Eigen)
 template <class T>
 T Dotscalar(const Array2D<T>& a, const Array2D<T>& b) {
 	assert(a.cols() == 1);
@@ -254,14 +274,12 @@ T Dotscalar(const Array2D<T>& a, const Array2D<T>& b) {
 
     T c;
     c = 0.;
-    for( size_t i=0; i<a.rows(); ++i ) {
-        for( size_t k=0; k<b.rows(); ++k ) {
-            c += a(i,0) * b(k),0;
-        }
+    // 
+    for( int i=0; i<a.rows(); ++i ) {
+        c += a(i,0) * b(i,0);
     }
     return c;
 }
-
 
 // Cross two 1D Array2Ds
 // this matmul creates a new 1D Array2D, c.
@@ -289,7 +307,7 @@ template <class T>
 T MaxColVal(Array2D<T> A, int col) {
   T max_ = 0.0;
   for (int i = 0; i < A.rows(); i++) {
-    max_ = max(max_,A(i,col));
+    max_ = std::max(max_,A(i,col));
   }
   return max_;
 }
@@ -338,7 +356,7 @@ GaussSeidelInv(const Array2D<T>& a,
     T tol   = 1.0;
 
 
-    while (q > 0 & convg > tol) {
+        while (q > 0 && convg > tol) {
         for (size_t i = 0; i < p; i++) {
             //np1 = m;
             n(i) = b(i) / a(i,i);
@@ -365,8 +383,8 @@ template <typename T>
 Array2D<T> Array2D<T>::invert() {
     //JET_ASSERT(isSquare());
     if (not isSquare()) {
-        cout << "ERROR, trying to directly invert nonsquare matrix " << endl;
-        std::exit(0);
+        std::cout << "ERROR, trying to directly invert nonsquare matrix " << std::endl;
+        std::exit(EXIT_FAILURE);
     }
 
     // Computes inverse matrix using Gaussian elimination method.
@@ -457,8 +475,8 @@ Array2D<T> Array2D<T>::inverse() const {
 
     //JET_ASSERT(isSquare());
     if (not isSquare()) {
-        cout << "ERROR, trying to directly invert nonsquare matrix " << endl;
-        std::exit(0);
+        std::cout << "ERROR, trying to directly invert nonsquare matrix " << std::endl;
+        std::exit(EXIT_FAILURE);
     }
 
     // Computes inverse matrix using Gaussian elimination method.
@@ -568,16 +586,16 @@ Array2D<T> Array2D<T>::inverse() const {
 
 
 //     // Pivoted output
-//     //cout << "Pivoted output: " << endl;
+//     //cout << "Pivoted output: " << std::endl;
 //     // for( i = 0; i < n; ++i)
 //     // {
 //     //     for(j = 0; j < 2*n; ++j)
 //     //     {
-//     //         cout << mat[i][j] << "\t";
+//     //         std::cout << mat[i][j] << "\t";
 //     //     }
-//     //     cout << endl;
+//     //     std::cout << std::endl;
 //     // }
-//     // cout << endl;
+//     // std::cout << std::endl;
     
 //     // Reducing To Diagonal Matrix
 //     for(i = 0; i < n; ++i)
@@ -625,4 +643,4 @@ operator-(Array2D<T> const& a)
 }
 
 
-#endif //__ARRAYOPS_TEMPLATE_INCLUDED__
+#endif // ARRAYOPS_HPP

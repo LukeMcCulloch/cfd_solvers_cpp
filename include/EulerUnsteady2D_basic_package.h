@@ -66,13 +66,12 @@ classes:
 //********************************************************************************
 //=================================
 // include guard
-#ifndef __eulerUnsteady2d_basic_package_INCLUDED__
-#define __eulerUnsteady2d_basic_package_INCLUDED__
+#ifndef EULER_UNSTEADY_2D_BASIC_PACKAGE_H
+#define EULER_UNSTEADY_2D_BASIC_PACKAGE_H
 
 //======================================
 //stl
 #include <vector> 
-using std::vector;
 
 #include <string> 
 
