@@ -25,8 +25,7 @@
 #include "StringOps.h"
 
 // math
-#include <math.h>       // copysign  and sqrt
-//#include <cmath.h>
+#include <cmath>          // std::isfinite, copysign, sqrt
 
 //using Eigen::Dynamic;
 using Eigen::MatrixXd;
@@ -164,6 +163,10 @@ void EulerSolver2D::Solver::euler_solver_main(EulerSolver2D::MainData2D& E2Ddata
 
       //   Compute the time step (local and global)
       dt = compute_time_step(E2Ddata);
+      if (!std::isfinite(dt)) 
+      { 
+         std::cout << "Non-finite dt at step " << i_time_step << ", t = " << time << "\n"; break; 
+      }
       std::cout << "dt = " << dt << "\n";
 
       //   Adjust dt so as to finish exactly at the final time
@@ -1290,10 +1293,20 @@ void EulerSolver2D::Solver::compute_residual_ncfv( EulerSolver2D::MainData2D& E2
 
    // Global time-step
 
+   // the solution and the clock advance by the same dt
    //std::cout << " dt_min = " << dt_min << "\n";
    //dt = dt_min;
-   return dt_min;
-
+   //return dt_min;
+   return E2Ddata.CFL * dt_min; // return dt composed with CFL
+   // bug fix details:
+   // Previously each step moved the solution forward by CFL*dt, 
+   // but the clock moved forward by the full dt. 
+   // So it ran ahead by a factor of 1/CFL.
+   //
+   // now:
+   // compute_time_step returns dt = CFL * min(vol/wsn)
+   // update_solution uses coeff * dt
+   // The loop does time = time + dt
  }
 //--------------------------------------------------------------------------------
 
@@ -1321,7 +1334,9 @@ void EulerSolver2D::Solver::update_solution( EulerSolver2D::MainData2D& E2Ddata,
    //(*E2Ddata.node[i].res).print();
 
       //   Solution change based on the global time stepping 
-      (*E2Ddata.node[i].du) = (CFL*coeff*dt/E2Ddata.node[i].vol) * (*E2Ddata.node[i].res);
+      // NOTE: Now the solution and the clock advance by the same dt
+      //(*E2Ddata.node[i].du) = (CFL*coeff*dt/E2Ddata.node[i].vol) * (*E2Ddata.node[i].res);
+      (*E2Ddata.node[i].du) = (coeff*dt/E2Ddata.node[i].vol) * (*E2Ddata.node[i].res); // moving location of CFL to the return of dt
 
 
       //   Solution update

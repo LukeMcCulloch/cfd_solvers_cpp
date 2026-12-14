@@ -21,5 +21,5 @@ int main(){
     }else{
         Grid2D::driverGrid2D();
     }
-    return 1;
+    return 0;
 }
